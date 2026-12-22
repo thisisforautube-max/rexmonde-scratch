@@ -1,0 +1,87 @@
+name: 렉스몬드 흠집상품 자동 갱신
+
+on:
+  schedule:
+    - cron: '0 4 * * *'   # 13:00 KST
+    - cron: '0 10 * * *'  # 19:00 KST (최종: prev_day_snapshot.json 갱신)
+  workflow_dispatch:
+    inputs:
+      finalize_day:
+        description: '전일 최종 스냅샷까지 갱신 (19시 최종 실행과 동일)'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: rexmonde-pwa-pages
+  cancel-in-progress: false
+
+jobs:
+  update-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Scrape rexmonde scratch items
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" = "0 10 * * *" ]; then
+            echo "::notice::19:00 KST 실행 → --finalize-day"
+            python scrape.py --finalize-day
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.finalize_day }}" = "true" ]; then
+            echo "::notice::수동 실행 (finalize_day=true) → --finalize-day"
+            python scrape.py --finalize-day
+          else
+            python scrape.py
+          fi
+
+      - name: Commit data changes
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json prev_day_snapshot.json thumbs
+          if git diff --cached --quiet; then
+            echo "변경된 데이터가 없습니다."
+          else
+            git commit -m "chore: 렉스몬드 흠집상품 갱신 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST')"
+            git push
+          fi
+
+      - name: Prepare Pages site
+        run: |
+          mkdir -p _site
+          cp index.html manifest.json sw.js icon-192.png icon-512.png data.json _site/
+          cp -r thumbs _site/thumbs
+          touch _site/.nojekyll
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
