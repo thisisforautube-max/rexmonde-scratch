@@ -1,0 +1,27 @@
+{
+  "name": "렉스몬드 흠집상품",
+  "short_name": "렉스몬드",
+  "description": "렉스몬드 흠집특가 상품을 매일 13시·19시에 자동 갱신해 브랜드별로 보여주는 앱",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f4f6",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>렉스몬드 흠집상품</title>
+<meta name="description" content="렉스몬드 흠집특가 상품을 매일 13시·19시에 자동 갱신해 브랜드별로 보여주는 앱">
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="렉스몬드">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#f3f4f6;--card:#ffffff;--text:#111827;--sub:#4b5563;--quiet:#8a94a3;
+  --line:#e5e7eb;--line-strong:#d1d5db;--chip:#eef1f5;--chip-text:#374151;
+  --accent:#e53935;--accent-bg:#fdecec;--accent-text:#b91c1c;
+  --blue:#1565c0;--blue-bg:#e8f1fb;
+  --orange:#c75b00;--orange-bg:#fff1e1;
+  --hdr-bg:rgba(243,244,246,.92);--hdr-border:#dfe3e8;
+  --special-bg:#fff8e6;--special-line:#f2d79c;
+  --thumb-bg:#eceff3;--shadow:0 1px 2px rgba(16,24,40,.05);
+  --badge:#e53935;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0d1117;--card:#161c24;--text:#e6edf3;--sub:#a8b3c0;--quiet:#7b8794;
+    --line:#262e38;--line-strong:#3a4450;--chip:#212a35;--chip-text:#cbd5e1;
+    --accent:#ff6b6b;--accent-bg:#3a1c1c;--accent-text:#ffa3a3;
+    --blue:#79b8ff;--blue-bg:#13263c;
+    --orange:#ffa657;--orange-bg:#33220f;
+    --hdr-bg:rgba(13,17,23,.92);--hdr-border:#262e38;
+    --special-bg:#1e190c;--special-line:#4d3c16;
+    --thumb-bg:#1f2833;--shadow:0 1px 2px rgba(0,0,0,.45);
+    --badge:#e53935;
+  }
+}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,Roboto,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  font-size:14px;line-height:1.45;
+  padding-bottom:calc(30px + env(safe-area-inset-bottom));
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+button,select{font-family:inherit}
+
+/* ---------- sticky header ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:var(--hdr-bg);
+  -webkit-backdrop-filter:saturate(1.5) blur(12px);
+  backdrop-filter:saturate(1.5) blur(12px);
+  border-bottom:1px solid var(--hdr-border);
+  padding:calc(8px + env(safe-area-inset-top)) 12px 8px;
+}
+.topbar-inner{max-width:720px;margin:0 auto}
+.title-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h1{font-size:17px;font-weight:800;letter-spacing:-.02em;margin:0;white-space:nowrap}
+.updated-wrap{display:flex;align-items:center;gap:4px;min-width:0}
+.updated{font-size:11.5px;color:var(--quiet);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.refresh-btn{
+  flex:0 0 auto;width:28px;height:28px;border-radius:50%;
+  border:1px solid var(--line);background:var(--card);color:var(--sub);
+  font-size:15px;line-height:1;padding:0;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.refresh-btn:active{transform:scale(.94)}
+.refresh-btn.spin{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.filter-row{display:flex;gap:6px;margin-top:8px}
+.select-wrap{position:relative;flex:1;min-width:0}
+.select-wrap::after{
+  content:"";position:absolute;right:12px;top:50%;width:7px;height:7px;
+  border-right:2px solid var(--quiet);border-bottom:2px solid var(--quiet);
+  transform:translateY(-70%) rotate(45deg);pointer-events:none;
+}
+#brandSelect{
+  width:100%;height:38px;appearance:none;-webkit-appearance:none;
+  border:1px solid var(--line-strong);border-radius:10px;
+  background:var(--card);color:var(--text);
+  font-size:13.5px;font-weight:700;padding:0 30px 0 11px;
+  text-overflow:ellipsis;cursor:pointer;
+}
+#brandSelect:disabled{opacity:.6}
+.btn-reset{
+  flex:0 0 auto;height:38px;padding:0 14px;border-radius:10px;
+  border:1px solid var(--line-strong);background:var(--card);color:var(--text);
+  font-size:13px;font-weight:700;cursor:pointer;
+}
+.btn-reset:active{transform:scale(.97)}
+.sub-row{display:flex;align-items:center;gap:8px;margin-top:7px;min-height:24px}
+.count-pill{
+  font-size:12px;font-weight:800;color:var(--text);background:var(--chip);
+  border-radius:999px;padding:2px 9px;white-space:nowrap;
+}
+.count-total{font-weight:500;color:var(--quiet);margin-left:2px}
+.jump-nav{margin-left:auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:65%}
+.jump-nav::-webkit-scrollbar{display:none}
+.jump-nav a{
+  font-size:11.5px;font-weight:700;color:var(--sub);text-decoration:none;
+  background:var(--card);border:1px solid var(--line);border-radius:999px;
+  padding:2px 9px;white-space:nowrap;
+}
+.jump-nav a:active{background:var(--chip)}
+
+/* ---------- main ---------- */
+.wrap{max-width:720px;margin:0 auto;padding:10px 10px 20px}
+.status{padding:34px 12px;text-align:center;color:var(--sub);font-size:13.5px}
+.status .big{font-size:30px;display:block;margin-bottom:8px}
+.status.error{color:var(--sub)}
+.retry-btn{
+  margin-top:12px;border:0;border-radius:10px;background:var(--text);color:var(--bg);
+  font-size:13.5px;font-weight:800;padding:9px 18px;cursor:pointer;
+}
+.section{margin-top:18px;scroll-margin-top:calc(var(--hdr-h,150px) + 8px)}
+.section.first{margin-top:2px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 2px 8px}
+.sec-head h2{font-size:16.5px;font-weight:800;letter-spacing:-.02em;margin:0}
+.sec-note{font-size:11.5px;color:var(--quiet);white-space:nowrap}
+
+/* specials */
+.special{
+  background:var(--special-bg);border:1px solid var(--special-line);
+  border-radius:15px;padding:12px 10px 13px;margin-top:4px;
+}
+.special .sec-head{margin-bottom:7px}
+.sp-summary{display:flex;flex-wrap:wrap;gap:5px;margin:0 1px 2px}
+.sp-pill{font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.p-new{color:var(--accent-text);background:var(--accent-bg)}
+.p-drop{color:var(--blue);background:var(--blue-bg)}
+.p-rise{color:var(--orange);background:var(--orange-bg)}
+.p-gone{color:var(--sub);background:var(--chip)}
+.sub-h{font-size:13.5px;font-weight:800;margin:15px 2px 7px;display:flex;align-items:center;gap:6px}
+.sub-cnt{
+  font-size:11px;font-weight:800;color:var(--sub);background:var(--card);
+  border:1px solid var(--line);border-radius:999px;padding:1px 7px;
+}
+.sub-desc{font-size:11.5px;color:var(--sub);margin:-2px 2px 7px}
+
+/* group headers */
+.group-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:var(--text);color:var(--bg);border-radius:11px;
+  padding:8px 12px;margin:0 0 9px;
+}
+.group-head h2{font-size:15px}
+.group-head .cnt{font-size:11.5px;font-weight:600;opacity:.72;white-space:nowrap}
+
+/* cards */
+.cards{display:flex;flex-direction:column;gap:8px}
+.card{
+  display:flex;gap:10px;background:var(--card);border:1px solid var(--line);
+  border-radius:13px;padding:9px;text-decoration:none;color:inherit;
+  box-shadow:var(--shadow);-webkit-tap-highlight-color:transparent;
+  transition:transform .08s ease,border-color .15s ease;
+}
+.card:active{transform:scale(.99);border-color:var(--line-strong)}
+.thumb{
+  position:relative;flex:0 0 94px;width:94px;height:94px;border-radius:10px;
+  overflow:hidden;background:var(--thumb-bg);
+  display:flex;align-items:center;justify-content:center;
+}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:28px;opacity:.45}
+.disc-badge{
+  position:absolute;left:0;top:0;background:var(--badge);color:#fff;
+  font-size:11px;font-weight:800;padding:2px 6px;border-radius:0 0 7px 0;letter-spacing:-.01em;
+}
+.card-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.brand-row{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.brand{font-size:12px;font-weight:800;letter-spacing:.01em}
+.tag{font-size:10px;font-weight:800;border-radius:5px;padding:1px 5px;line-height:1.55;white-space:nowrap}
+.tag-new{background:#c62828;color:#fff}
+.tag-drop{background:var(--blue-bg);color:var(--blue)}
+.tag-rise{background:var(--orange-bg);color:var(--orange)}
+.meta{font-size:11px;color:var(--quiet);font-weight:500}
+.pname{
+  font-size:13.5px;font-weight:600;line-height:1.35;letter-spacing:-.01em;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  word-break:break-word;
+}
+.price-row{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;margin-top:2px}
+.sale{font-size:16px;font-weight:800;letter-spacing:-.02em}
+.orig{font-size:11.5px;color:var(--quiet);text-decoration:line-through}
+.off{font-size:11.5px;font-weight:800;color:var(--accent)}
+.sizes{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:5px}
+.sizes-label{font-size:10.5px;font-weight:700;color:var(--quiet);margin-right:1px}
+.size-chip{
+  font-size:11px;font-weight:600;color:var(--chip-text);background:var(--chip);
+  border-radius:5px;padding:2px 6px;line-height:1.35;word-break:break-word;
+}
+.size-none{color:var(--quiet)}
+.change{
+  font-size:11.5px;border-radius:6px;padding:4px 7px;margin-top:5px;
+  line-height:1.4;word-break:break-word;
+}
+.change-new{background:var(--accent-bg);color:var(--accent-text)}
+.change-drop{background:var(--blue-bg);color:var(--blue)}
+.change-rise{background:var(--orange-bg);color:var(--orange)}
+.change-mini{background:var(--chip);color:var(--sub);font-weight:600;padding:3px 7px}
+.go{font-size:11.5px;font-weight:800;color:var(--sub);margin-top:6px}
+.card:active .go{color:var(--text)}
+
+/* gone list */
+.gone-list{display:flex;flex-direction:column;gap:6px}
+.gone-row{
+  display:block;background:var(--card);border:1px solid var(--line);
+  border-radius:10px;padding:8px 10px;text-decoration:none;color:inherit;
+}
+.gone-row:active{background:var(--chip)}
+.gone-main{
+  font-size:12.5px;font-weight:600;line-height:1.4;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;
+}
+.gone-brand{font-weight:800;margin-right:5px}
+.gone-meta{font-size:11px;color:var(--quiet);margin-top:2px}
+
+.empty{
+  background:var(--card);border:1px dashed var(--line-strong);border-radius:13px;
+  padding:26px 14px;text-align:center;color:var(--sub);font-size:13.5px;
+}
+.empty .big{font-size:28px;display:block;margin-bottom:6px}
+.empty button{
+  margin-top:12px;border:0;border-radius:10px;background:var(--text);color:var(--bg);
+  font-size:13px;font-weight:800;padding:8px 16px;cursor:pointer;
+}
+.footer{margin:24px 4px 0;font-size:11px;color:var(--quiet);text-align:center;line-height:1.65}
+</style>
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <div class="title-row">
+      <h1>🏷️ 렉스몬드 흠집상품</h1>
+      <div class="updated-wrap">
+        <span class="updated" id="updatedText">불러오는 중…</span>
+        <button class="refresh-btn" id="refreshBtn" type="button" aria-label="새로고침" title="새로고침">↻</button>
+      </div>
+    </div>
+    <div class="filter-row">
+      <div class="select-wrap">
+        <select id="brandSelect" aria-label="브랜드 필터" disabled>
+          <option>불러오는 중…</option>
+        </select>
+      </div>
+      <button class="btn-reset" id="resetBtn" type="button">초기화</button>
+    </div>
+    <div class="sub-row">
+      <span class="count-pill" id="countPill">0개 표시 중</span>
+      <nav class="jump-nav" id="jumpNav" aria-label="섹션 바로가기"></nav>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="status" class="status"><span class="big">🏷️</span>불러오는 중…</div>
+  <div id="content"></div>
+  <p class="footer">
+    가격·재고는 수집 시점 기준이며 실제와 다를 수 있습니다 · 데이터 출처 rexmonde.com<br>
+    매일 13:00 · 19:00 자동 갱신
+  </p>
+</main>
+
+<noscript><p style="padding:20px;text-align:center">이 앱을 쓰려면 JavaScript를 켜 주세요.</p></noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  var GROUP_ORDER = ['남성', '공용', '여성'];
+  var GROUP_META = {
+    '남성': { id: 'sec-male', icon: '🧑', title: '남성' },
+    '공용': { id: 'sec-unisex', icon: '🧳', title: '공용' },
+    '여성': { id: 'sec-female', icon: '👩', title: '여성' }
+  };
+
+  var state = { data: null, brand: '', loading: false, lastLoad: 0 };
+
+  var el = {
+    updated: document.getElementById('updatedText'),
+    refresh: document.getElementById('refreshBtn'),
+    select: document.getElementById('brandSelect'),
+    reset: document.getElementById('resetBtn'),
+    count: document.getElementById('countPill'),
+    jump: document.getElementById('jumpNav'),
+    status: document.getElementById('status'),
+    content: document.getElementById('content'),
+    topbar: document.getElementById('topbar')
+  };
+
+  // ------------------------------------------------------------------ utils
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fmtWon(n) {
+    return Number(n || 0).toLocaleString('ko-KR');
+  }
+  function fmtDisc(d) {
+    var n = Number(d || 0);
+    return (Math.round(n * 10) / 10).toLocaleString('ko-KR');
+  }
+  function fmtUpdated(d) {
+    var s = d.generated_at || d.generated_at_iso || '';
+    var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(s);
+    if (!m) return s ? '최종 갱신 ' + s : '';
+    return '최종 갱신 ' + Number(m[2]) + '/' + Number(m[3]) + ' ' + m[4] + ':' + m[5];
+  }
+  function updateUpdatedText() {
+    var d = state.data;
+    if (!d) return;
+    el.updated.textContent = fmtUpdated(d);
+    el.updated.title = (d.generated_at || '') + ' 기준' +
+      (d.prev_label ? ' · ' + d.prev_label + ' 대비' : '');
+  }
+
+  // -------------------------------------------------------------- data load
+  function loadData(manual) {
+    if (state.loading) return;
+    state.loading = true;
+    if (manual !== 'silent') {
+      el.refresh.classList.add('spin');
+      if (!state.data) {
+        el.status.style.display = '';
+        el.status.className = 'status';
+        el.status.innerHTML = '<span class="big">🏷️</span>불러오는 중…';
+      }
+    }
+    var url = './data.json?t=' + Date.now();
+    fetch(url, { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (!data || !Array.isArray(data.products)) throw new Error('데이터 형식 오류');
+        state.data = data;
+        state.lastLoad = Date.now();
+        state.loading = false;
+        el.refresh.classList.remove('spin');
+        populateBrands();
+        updateUpdatedText();
+        el.status.style.display = 'none';
+        render();
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.getRegistration().then(function (reg) {
+            if (reg) reg.update().catch(function () {});
+          }).catch(function () {});
+        }
+      })
+      .catch(function (err) {
+        state.loading = false;
+        el.refresh.classList.remove('spin');
+        if (state.data && manual === 'silent') return;
+        el.content.innerHTML = '';
+        el.status.style.display = '';
+        el.status.className = 'status error';
+        var hint = '';
+        if (location.protocol === 'file:') {
+          hint = '<br><span style="font-size:12px">로컬 파일로 열면 데이터를 불러올 수 없습니다.<br>GitHub Pages 주소로 열거나 간단한 웹 서버로 실행해 주세요.</span>';
+        }
+        el.status.innerHTML =
+          '<span class="big">😢</span>데이터를 불러오지 못했어요.' +
+          '<br><span style="font-size:12px">' + esc(err && err.message ? err.message : '') + '</span>' + hint +
+          '<br><button class="retry-btn" id="retryBtn" type="button">다시 시도</button>';
+        var rb = document.getElementById('retryBtn');
+        if (rb) rb.addEventListener('click', function () { loadData(true); });
+      });
+  }
+
+  // ----------------------------------------------------------- brand select
+  function populateBrands() {
+    var d = state.data;
+    var counts = Object.create(null);
+    d.products.forEach(function (p) {
+      var b = p.brand || '';
+      if (!b) return;
+      counts[b] = (counts[b] || 0) + 1;
+    });
+    var brands = Object.keys(counts).sort(function (a, b) {
+      if (counts[b] !== counts[a]) return counts[b] - counts[a];
+      return a.localeCompare(b, 'ko');
+    });
+    if (state.brand && !counts[state.brand]) state.brand = '';
+
+    el.select.innerHTML = '';
+    el.select.add(new Option('전체 브랜드 (' + d.products.length + ')', ''));
+    brands.forEach(function (b) {
+      el.select.add(new Option(b + ' (' + counts[b] + ')', b));
+    });
+    el.select.value = state.brand;
+    el.select.disabled = false;
+  }
+
+  // --------------------------------------------------------------- rendering
+  function cardHTML(p, special) {
+    var disc = fmtDisc(p.discount);
+    var tags = '';
+    if (special === 'new' || (!special && p.is_new)) {
+      tags += '<span class="tag tag-new">신규</span>';
+    }
+    if (special === 'drop' || (!special && p.drop > 0)) {
+      tags += '<span class="tag tag-drop">↓ ' + fmtWon(p.drop) + '원</span>';
+    }
+    if (special === 'rise' || (!special && p.rise > 0)) {
+      tags += '<span class="tag tag-rise">↑ ' + fmtWon(p.rise) + '원</span>';
+    }
+
+    var meta = [p.group, p.category, p.season].filter(Boolean).map(esc).join(' · ');
+    var sizeChips = (p.sizes && p.sizes.length)
+      ? p.sizes.map(function (s) { return '<span class="size-chip">' + esc(s) + '</span>'; }).join('')
+      : '<span class="size-chip size-none">사이즈 정보 없음</span>';
+    var orig = (p.original && p.original > p.price)
+      ? '<s class="orig">' + fmtWon(p.original) + '원</s>' : '';
+
+    var thumbSrc = p.thumb || p.image || '';
+    var extAttr = (p.image && p.image !== thumbSrc) ? ' data-ext="' + esc(p.image) + '"' : '';
+    var imgHTML = thumbSrc
+      ? '<img src="' + esc(thumbSrc) + '" alt="" loading="lazy" decoding="async"' + extAttr + '>'
+      : '<div class="thumb-ph" aria-hidden="true">🏷️</div>';
+
+    var change = '';
+    if (special === 'new') {
+      change = '<div class="change change-new">전일 최종 목록에 없던 신규 상품 · 정가 ' +
+        fmtWon(p.original) + '원 → 흠집특가 ' + fmtWon(p.price) + '원 (' + disc + '% 할인)</div>';
+    } else if (special === 'drop' || special === 'rise') {
+      var dp = Number(p.price) - Number(p.old_price);
+      var dd = Math.round((Number(p.discount) - Number(p.old_discount)) * 10) / 10;
+      var ddTxt = (dd > 0 ? '+' : '') + (Math.round(dd * 10) / 10) + '%p';
+      change = '<div class="change ' + (special === 'drop' ? 'change-drop' : 'change-rise') + '">' +
+        esc(state.data.prev_label || '전일 최종') + ' ' + fmtWon(p.old_price) + '원 (' + fmtDisc(p.old_discount) + '%) → 현재 ' +
+        fmtWon(p.price) + '원 (' + disc + '%) · <b>' + (dp < 0 ? '인하 -' : '인상 +') + fmtWon(Math.abs(dp)) + '원</b>' +
+        ' · 할인율 ' + fmtDisc(p.old_discount) + '%→' + disc + '% (' + ddTxt + ')</div>';
+    } else if (p.drop > 0 || p.rise > 0) {
+      change = '<div class="change change-mini">' +
+        (p.drop > 0 ? '전일 대비 ↓ ' + fmtWon(p.drop) + '원' : '전일 대비 ↑ ' + fmtWon(p.rise) + '원') +
+        '</div>';
+    }
+
+    var href = p.url || ('https://www.rexmonde.com/products/view?no=' + encodeURIComponent(p.no));
+    return '<a class="card" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' +
+      '<div class="thumb">' + imgHTML + '<span class="disc-badge">' + disc + '%</span></div>' +
+      '<div class="card-body">' +
+        '<div class="brand-row"><span class="brand">' + esc(p.brand) + '</span>' + tags + '</div>' +
+        '<div class="meta">' + meta + '</div>' +
+        '<div class="pname">' + esc(p.name) + '</div>' +
+        '<div class="price-row"><span class="sale">' + fmtWon(p.price) + '원</span>' + orig +
+          '<span class="off">' + disc + '%</span></div>' +
+        change +
+        '<div class="sizes"><span class="sizes-label">사이즈</span>' + sizeChips + '</div>' +
+        '<div class="go">렉스몬드에서 보기 →</div>' +
+      '</div>' +
+    '</a>';
+  }
+
+  function goneHTML(g) {
+    var href = 'https://www.rexmonde.com/products/view?no=' + encodeURIComponent(g.no);
+    return '<a class="gone-row" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' +
+      '<div class="gone-main"><span class="gone-brand">' + esc(g.brand) + '</span>' + esc(g.name) + '</div>' +
+      '<div class="gone-meta">' + esc(state.data.prev_label || '전일 최종') + ' ' +
+        fmtWon(g.price) + '원 · ' + fmtDisc(g.discount) + '% · 오늘 목록에서 내려감(품절)</div>' +
+    '</a>';
+  }
+
+  function render() {
+    var d = state.data;
+    var brand = state.brand;
+    function match(p) { return !brand || (p.brand || '') === brand; }
+
+    var all = d.products || [];
+    var visible = all.filter(match);
+    var groups = {};
+    GROUP_ORDER.forEach(function (g) { groups[g] = []; });
+    visible.forEach(function (p) {
+      if (groups[p.group]) groups[p.group].push(p);
+      else groups['공용'].push(p);
+    });
+    GROUP_ORDER.forEach(function (g) {
+      groups[g].sort(function (a, b) {
+        if (b.price !== a.price) return b.price - a.price;
+        if (b.discount !== a.discount) return b.discount - a.discount;
+        return String(a.no).localeCompare(String(b.no));
+      });
+    });
+
+    var sp = d.specials || {};
+    var spNew = (sp.new || []).filter(match);
+    var spDrops = (sp.drops || []).filter(match);
+    var spRises = (sp.rises || []).filter(match);
+    var spGone = (sp.gone || []).filter(match);
+
+    var html = [];
+    var nav = [];
+
+    // ---- specials ----
+    if (spNew.length || spDrops.length || spRises.length || spGone.length) {
+      nav.push({ id: 'sec-special', label: '*특이사항' });
+      var s = '<section class="section special" id="sec-special">' +
+        '<div class="sec-head"><h2>📌 *특이사항</h2>' +
+        '<span class="sec-note">' + esc(d.prev_label || '전일 최종') + ' 대비 당일 누적</span></div>' +
+        '<div class="sp-summary">' +
+          '<span class="sp-pill p-new">신규 ' + spNew.length + '</span>' +
+          '<span class="sp-pill p-drop">가격 인하 ' + spDrops.length + '</span>' +
+          '<span class="sp-pill p-rise">가격 인상 ' + spRises.length + '</span>' +
+          '<span class="sp-pill p-gone">품절 ' + spGone.length + '</span>' +
+        '</div>';
+      if (spNew.length) {
+        s += '<h3 class="sub-h">🆕 신규 추가 <span class="sub-cnt">' + spNew.length + '개</span></h3>' +
+          '<div class="cards">' + spNew.map(function (p) { return cardHTML(p, 'new'); }).join('') + '</div>';
+      }
+      if (spDrops.length) {
+        s += '<h3 class="sub-h">💸 가격 인하 <span class="sub-cnt">' + spDrops.length + '개</span></h3>' +
+          '<div class="cards">' + spDrops.map(function (p) { return cardHTML(p, 'drop'); }).join('') + '</div>';
+      }
+      if (spRises.length) {
+        s += '<h3 class="sub-h">📈 가격 인상 <span class="sub-cnt">' + spRises.length + '개</span></h3>' +
+          '<div class="cards">' + spRises.map(function (p) { return cardHTML(p, 'rise'); }).join('') + '</div>';
+      }
+      if (spGone.length) {
+        s += '<h3 class="sub-h">📦 품절 참고 <span class="sub-cnt">' + spGone.length + '개</span></h3>' +
+          '<p class="sub-desc">' + esc(d.prev_label || '전일 최종') + '에는 있었지만 오늘 목록에서 내려간 상품</p>' +
+          '<div class="gone-list">' + spGone.map(goneHTML).join('') + '</div>';
+      }
+      s += '</section>';
+      html.push(s);
+    }
+
+    // ---- groups ----
+    GROUP_ORDER.forEach(function (g) {
+      var list = groups[g];
+      if (!list.length) return; // 결과 0개 섹션 자동 숨김
+      var meta = GROUP_META[g];
+      nav.push({ id: meta.id, label: g });
+      html.push('<section class="section group-sec" id="' + meta.id + '">' +
+        '<div class="group-head"><h2>' + meta.icon + ' ' + meta.title + '</h2>' +
+        '<span class="cnt">' + list.length + '개 · 판매가 높은 순</span></div>' +
+        '<div class="cards">' + list.map(function (p) { return cardHTML(p, null); }).join('') + '</div>' +
+        '</section>');
+    });
+
+    if (!html.length) {
+      html.push('<div class="empty"><span class="big">🔍</span>선택한 브랜드의 흠집상품이 없습니다.' +
+        '<br><button id="emptyResetBtn" type="button">전체 브랜드 보기</button></div>');
+    }
+
+    el.content.innerHTML = html.join('');
+    bindImgFallbacks(el.content);
+
+    // jump nav (only visible sections)
+    el.jump.innerHTML = nav.map(function (n) {
+      return '<a href="#' + n.id + '">' + esc(n.label) + '</a>';
+    }).join('');
+
+    // count pill
+    var total = all.length;
+    el.count.innerHTML = visible.length + '개 표시 중' +
+      (brand ? '<span class="count-total"> / 전체 ' + total + '개</span>' : '');
+
+    var erb = document.getElementById('emptyResetBtn');
+    if (erb) erb.addEventListener('click', resetFilter);
+
+    updateHdrVar();
+  }
+
+  function bindImgFallbacks(root) {
+    var imgs = root.querySelectorAll('img[data-ext]');
+    for (var i = 0; i < imgs.length; i++) {
+      (function (img) {
+        img.addEventListener('error', function onErr() {
+          var ext = img.getAttribute('data-ext');
+          if (ext && !img.dataset.extTried) {
+            img.dataset.extTried = '1';
+            img.src = ext;
+            return;
+          }
+          img.removeEventListener('error', onErr);
+          var ph = document.createElement('div');
+          ph.className = 'thumb-ph';
+          ph.setAttribute('aria-hidden', 'true');
+          ph.textContent = '🏷️';
+          if (img.parentNode) img.parentNode.replaceChild(ph, img);
+        });
+      })(imgs[i]);
+    }
+  }
+
+  function resetFilter() {
+    state.brand = '';
+    el.select.value = '';
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function updateHdrVar() {
+    var h = el.topbar.offsetHeight;
+    document.documentElement.style.setProperty('--hdr-h', h + 'px');
+  }
+
+  // ------------------------------------------------------------------ events
+  el.select.addEventListener('change', function () {
+    state.brand = el.select.value;
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  el.reset.addEventListener('click', resetFilter);
+  el.refresh.addEventListener('click', function () { loadData(true); });
+
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(updateHdrVar).observe(el.topbar);
+  }
+  window.addEventListener('resize', updateHdrVar);
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && state.data && Date.now() - state.lastLoad > 5 * 60 * 1000) {
+      loadData('silent');
+    }
+  });
+
+  // -------------------------------------------------------------- SW / start
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function (e) {
+        console.warn('SW 등록 실패', e);
+      });
+    });
+  }
+
+  loadData(false);
+})();
+</script>
+</body>
+</html>
