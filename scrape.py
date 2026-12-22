@@ -547,12 +547,68 @@ def ensure_thumbs(items: List[Dict[str, Any]], out_dir: Path) -> None:
     print(f"  썸네일: {ok}/{len(need)}개 저장", flush=True)
 
 
-def prune_thumbs(items: List[Dict[str, Any]], out_dir: Path) -> None:
-    """현재 목록에 없는 상품의 오래된 썸네일 파일 정리."""
+def extract_og_image(html: str) -> str:
+    """상세 페이지의 og:image URL을 추출한다 (품절 상품 썸네일 보완용)."""
+    m = re.search(
+        r'<meta[^>]+(?:property|name)=["\'](?:og:image|twitter:image)["\'][^>]*content=["\']([^"\']+)["\']',
+        html,
+        re.I,
+    )
+    if not m:
+        m = re.search(
+            r'<meta[^>]+content=["\']([^"\']+)["\'][^>]*(?:property|name)=["\'](?:og:image|twitter:image)["\']',
+            html,
+            re.I,
+        )
+    return normalize_image_url(m.group(1)) if m else ""
+
+
+def fill_gone_thumbs(gone: List[Dict[str, Any]], out_dir: Path) -> None:
+    """품절 참고(gone) 항목에 썸네일/이미지 정보를 채운다.
+    - 전일 스냅샷에 image/thumb가 있으면 그대로 사용
+    - 없으면 상세 페이지 og:image를 조회해 thumbs/{no}.jpg 생성
+    없는 이미지는 지어내지 않으며, 실패하면 빈 문자열로 둔다(UI에서 대체 아이콘).
+    """
+    if not gone:
+        return
+    thumb_dir = out_dir / "thumbs"
+    thumb_dir.mkdir(parents=True, exist_ok=True)
+
+    def work(g: Dict[str, Any]) -> None:
+        no = str(g.get("no") or "")
+        if not no:
+            return
+        dst = thumb_dir / f"{no}.jpg"
+        image = normalize_image_url(str(g.get("image") or ""))
+        if not image:
+            html = fetch_text(DETAIL_URL.format(no=no), retries=2, timeout=30, min_len=1000)
+            if html:
+                image = extract_og_image(html)
+        if image:
+            g["image"] = image
+            if not (dst.exists() and dst.stat().st_size > 500):
+                raw = fetch_bytes(image, retries=2)
+                if raw:
+                    thumb = make_thumb_bytes(raw)
+                    if thumb:
+                        dst.write_bytes(thumb)
+        if dst.exists() and dst.stat().st_size > 500:
+            g["thumb"] = f"thumbs/{no}.jpg"
+        else:
+            g["thumb"] = ""
+
+    with ThreadPoolExecutor(max_workers=THUMB_WORKERS) as ex:
+        list(ex.map(work, gone))
+
+
+def prune_thumbs(
+    items: List[Dict[str, Any]], out_dir: Path, extra_keep: Iterable[str] = ()
+) -> None:
+    """현재 목록과 품절 참고(gone)에 없는 오래된 썸네일 파일 정리."""
     thumb_dir = out_dir / "thumbs"
     if not thumb_dir.is_dir():
         return
-    keep = {it["no"] for it in items}
+    keep = {it["no"] for it in items} | {str(n) for n in extra_keep}
     removed = 0
     for f in thumb_dir.iterdir():
         if f.suffix.lower() == ".jpg" and f.stem.isdigit() and f.stem not in keep:
@@ -690,6 +746,8 @@ def build_payload(
             "name": clean(v.get("name")),
             "price": int(v.get("price") or 0),
             "discount": float(v.get("discount") or 0.0),
+            "image": normalize_image_url(str(v.get("image") or "")),
+            "thumb": str(v.get("thumb") or ""),
         })
     gone.sort(key=lambda x: (-x["price"], x["no"]))
 
@@ -749,6 +807,8 @@ def make_snapshot(payload: Dict[str, Any], now: datetime) -> Dict[str, Any]:
                 "name": p["name"],
                 "price": p["price"],
                 "discount": p["discount"],
+                "image": p.get("image", ""),
+                "thumb": p.get("thumb", ""),
             }
             for p in products
         },
@@ -839,6 +899,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         finalized=args.finalize_day,
         detail_errors=failed_nos,
     )
+    fill_gone_thumbs(payload["specials"]["gone"], out_dir)
     data_path.write_text(
         json.dumps(payload, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",
@@ -867,7 +928,8 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     # 6) 현재 목록에 없는 오래된 썸네일 파일 정리
     if len(payload["products"]) >= 50:
-        prune_thumbs(payload["products"], out_dir)
+        gone_nos = [str(g.get("no") or "") for g in payload["specials"]["gone"]]
+        prune_thumbs(payload["products"], out_dir, extra_keep=gone_nos)
 
     print("완료.", flush=True)
     return 0
