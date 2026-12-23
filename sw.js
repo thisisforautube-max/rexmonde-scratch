@@ -1,9 +1,9 @@
-/* 렉스몬드 흠집상품 PWA Service Worker
+/* 렉스몬드 흠집상품 PWA Service Worker (v4: 사이즈 칩 통일)
  * - data.json : network-first (최신 데이터 우선, 오프라인일 때 캐시)
  * - 페이지/정적 파일 : network-first for navigation, cache-first for others
  * - 외부 이미지(okimg.okmall.com 등)는 그대로 통과
  */
-var CACHE_NAME = 'rexmonde-pwa-v3';
+var CACHE_NAME = 'rexmonde-pwa-v4';
 var APP_SHELL = [
   './',
   './index.html',

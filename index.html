@@ -20,6 +20,7 @@
 :root{
   --bg:#f3f4f6;--card:#ffffff;--text:#111827;--sub:#4b5563;--quiet:#8a94a3;
   --line:#e5e7eb;--line-strong:#d1d5db;--chip:#eef1f5;--chip-text:#374151;
+  --sz-chip-bg:#e1e7ef;--sz-chip-border:#becad7;--sz-chip-text:#222933;
   --accent:#e53935;--accent-bg:#fdecec;--accent-text:#b91c1c;
   --blue:#1565c0;--blue-bg:#e8f1fb;
   --orange:#c75b00;--orange-bg:#fff1e1;
@@ -33,6 +34,7 @@
   :root{
     --bg:#0d1117;--card:#161c24;--text:#e6edf3;--sub:#a8b3c0;--quiet:#7b8794;
     --line:#262e38;--line-strong:#3a4450;--chip:#212a35;--chip-text:#cbd5e1;
+    --sz-chip-bg:#26323f;--sz-chip-border:#3f5064;--sz-chip-text:#e6edf3;
     --accent:#ff6b6b;--accent-bg:#3a1c1c;--accent-text:#ffa3a3;
     --blue:#79b8ff;--blue-bg:#13263c;
     --orange:#ffa657;--orange-bg:#33220f;
@@ -208,8 +210,13 @@ h1{font-size:17px;font-weight:800;letter-spacing:-.02em;margin:0;white-space:now
 .sizes{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:5px}
 .sizes-label{font-size:10.5px;font-weight:700;color:var(--quiet);margin-right:1px}
 .size-chip{
-  font-size:11px;font-weight:600;color:var(--chip-text);background:var(--chip);
-  border-radius:5px;padding:2px 6px;line-height:1.35;word-break:break-word;
+  /* S·M·L·XL·숫자·단일사이즈 등 모든 사이즈 칩 단일 규칙 — 바탕·테두리·글씨 톤이 같다 */
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:24px;height:22px;padding:0 7px;
+  font-size:11px;font-weight:700;line-height:1;letter-spacing:0;
+  color:var(--sz-chip-text);background:var(--sz-chip-bg);
+  border:1px solid var(--sz-chip-border);border-radius:6px;
+  white-space:nowrap;word-break:keep-all;
 }
 .size-none{color:var(--quiet)}
 .change{
@@ -228,6 +235,9 @@ h1{font-size:17px;font-weight:800;letter-spacing:-.02em;margin:0;white-space:now
 .card-compact .pname{font-size:12.5px}
 .card-compact .sale{font-size:14.5px}
 .card-compact .thumb-ph{font-size:20px}
+.card-compact .sizes{margin-top:4px;gap:3px}
+.card-compact .size-chip{font-size:10px;min-width:20px;height:20px;padding:0 6px}
+.card-compact .sizes-label{font-size:10px}
 
 /* gone list */
 .gone-list{display:flex;flex-direction:column;gap:6px}
