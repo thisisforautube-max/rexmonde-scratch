@@ -654,9 +654,15 @@ def build_payload(
     detail_errors: Optional[List[str]] = None,
     generated_at_override: Optional[str] = None,
     slot_override: Optional[str] = None,
+    old_data: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """수집 결과 + 전일 스냅샷 → data.json 페이로드."""
     prev = snapshot_products(prev_snapshot)
+    old_map: Dict[str, Dict[str, Any]] = {}
+    if old_data and isinstance(old_data.get("products"), list):
+        for p in old_data["products"]:
+            if isinstance(p, dict) and p.get("no") is not None:
+                old_map[str(p["no"])] = p
     now = now.astimezone(KST)
     date = now.strftime("%Y-%m-%d")
     weekday = WEEKDAY_KR[now.weekday()]
@@ -740,12 +746,18 @@ def build_payload(
     for no, v in prev.items():
         if no in cur_nos:
             continue
+        # 내려가기 전 보유했던 사이즈: 전일 스냅샷 우선, 없으면 직전 data.json에서 보완
+        sizes = v.get("sizes")
+        if not isinstance(sizes, list) or not sizes:
+            op = old_map.get(str(no))
+            sizes = op.get("sizes") if op and isinstance(op.get("sizes"), list) else []
         gone.append({
             "no": str(no),
             "brand": clean(v.get("brand")),
             "name": clean(v.get("name")),
             "price": int(v.get("price") or 0),
             "discount": float(v.get("discount") or 0.0),
+            "sizes": [str(s) for s in (sizes or []) if str(s).strip()],
             "image": normalize_image_url(str(v.get("image") or "")),
             "thumb": str(v.get("thumb") or ""),
         })
@@ -807,6 +819,7 @@ def make_snapshot(payload: Dict[str, Any], now: datetime) -> Dict[str, Any]:
                 "name": p["name"],
                 "price": p["price"],
                 "discount": p["discount"],
+                "sizes": list(p.get("sizes") or []),
                 "image": p.get("image", ""),
                 "thumb": p.get("thumb", ""),
             }
@@ -898,6 +911,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         now,
         finalized=args.finalize_day,
         detail_errors=failed_nos,
+        old_data=old_data,
     )
     fill_gone_thumbs(payload["specials"]["gone"], out_dir)
     data_path.write_text(

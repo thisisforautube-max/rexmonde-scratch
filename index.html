@@ -154,6 +154,24 @@ h1{font-size:17px;font-weight:800;letter-spacing:-.02em;margin:0;white-space:now
 }
 .sub-desc{font-size:11.5px;color:var(--sub);margin:-2px 2px 7px}
 
+/* gone collapsible */
+.gone-head{margin:15px 2px 0;font-size:13.5px;font-weight:800;letter-spacing:-.01em}
+.gone-toggle{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  min-height:44px;padding:8px 11px;border:1px solid var(--line);border-radius:10px;
+  background:var(--card);color:var(--text);font:inherit;text-align:left;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.gone-toggle:active{background:var(--chip)}
+.gone-toggle-left{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.gone-toggle .sub-cnt{background:var(--chip);border-color:transparent}
+.gone-toggle-right{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:700;color:var(--sub);white-space:nowrap;flex:0 0 auto}
+.gone-arrow{display:inline-block;font-size:11px;line-height:1;color:var(--quiet);transition:transform .15s ease}
+.gone-toggle[aria-expanded="true"] .gone-arrow{transform:rotate(90deg)}
+.gone-panel{margin-top:7px}
+.gone-panel .sub-desc{margin:0 2px 7px}
+.gone-sizes{margin-top:4px}
+
 /* group headers */
 .group-head{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
@@ -332,7 +350,7 @@ h1{font-size:17px;font-weight:800;letter-spacing:-.02em;margin:0;white-space:now
     try { sessionStorage.setItem(SORT_KEY, state.sort); } catch (e) {}
   }
 
-  var state = { data: null, brand: '', sort: loadSort(), loading: false, lastLoad: 0 };
+  var state = { data: null, brand: '', sort: loadSort(), loading: false, lastLoad: 0, goneOpen: false };
 
   var el = {
     home: document.getElementById('homeBtn'),
@@ -397,6 +415,7 @@ h1{font-size:17px;font-weight:800;letter-spacing:-.02em;margin:0;white-space:now
         state.data = data;
         state.lastLoad = Date.now();
         state.loading = false;
+        state.goneOpen = false; // 페이지 로드·갱신 때마다 품절(내려감) 섹션은 기본 접힘
         el.refresh.classList.remove('spin');
         populateBrands();
         updateUpdatedText();
@@ -519,12 +538,17 @@ h1{font-size:17px;font-weight:800;letter-spacing:-.02em;margin:0;white-space:now
     var imgHTML = thumbSrc
       ? '<img src="' + esc(thumbSrc) + '" alt="" loading="lazy" decoding="async"' + extAttr + '>'
       : '<span aria-hidden="true">🏷️</span>';
+    var gSizes = Array.isArray(g.sizes) ? g.sizes : [];
+    var sizeChips = gSizes.length
+      ? gSizes.map(function (s) { return '<span class="size-chip">' + esc(s) + '</span>'; }).join('')
+      : '<span class="size-chip size-none">사이즈 정보 없음</span>';
     return '<a class="gone-row" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' +
       '<div class="gone-thumb">' + imgHTML + '</div>' +
       '<div class="gone-info">' +
         '<div class="gone-main"><span class="gone-brand">' + esc(g.brand) + '</span>' + esc(g.name) + '</div>' +
         '<div class="gone-meta">' + esc(state.data.prev_label || '전일 최종') + ' ' +
-          fmtWon(g.price) + '원 · ' + fmtDisc(g.discount) + '% · 오늘 목록에서 내려감(품절)</div>' +
+          fmtWon(g.price) + '원 · ' + fmtDisc(g.discount) + '%</div>' +
+        '<div class="sizes gone-sizes"><span class="sizes-label">사이즈</span>' + sizeChips + '</div>' +
       '</div>' +
     '</a>';
   }
@@ -585,9 +609,15 @@ h1{font-size:17px;font-weight:800;letter-spacing:-.02em;margin:0;white-space:now
           '<div class="cards">' + spRises.map(function (p) { return cardHTML(p, 'rise'); }).join('') + '</div>';
       }
       if (spGone.length) {
-        s += '<h3 class="sub-h">📦 품절 참고 <span class="sub-cnt">' + spGone.length + '개</span></h3>' +
-          '<p class="sub-desc">' + esc(d.prev_label || '전일 최종') + '에는 있었지만 오늘 목록에서 내려간 상품</p>' +
-          '<div class="gone-list">' + spGone.map(goneHTML).join('') + '</div>';
+        var goneOpen = !!state.goneOpen;
+        s += '<h3 class="gone-head"><button class="gone-toggle" id="goneToggle" type="button" aria-expanded="' + (goneOpen ? 'true' : 'false') + '" aria-controls="gonePanel">' +
+            '<span class="gone-toggle-left"><span>📦 품절 (내려감) · ' + spGone.length + '건</span></span>' +
+            '<span class="gone-toggle-right"><span class="gone-arrow" aria-hidden="true">▸</span><span class="gone-toggle-text">' + (goneOpen ? '접기' : '펼쳐 보기') + '</span></span>' +
+          '</button></h3>' +
+          '<div class="gone-panel" id="gonePanel"' + (goneOpen ? '' : ' hidden') + '>' +
+            '<p class="sub-desc">' + esc(d.prev_label || '전일 최종') + '에는 있었지만 오늘 흠집특가 목록에서 빠진 상품</p>' +
+            '<div class="gone-list">' + spGone.map(goneHTML).join('') + '</div>' +
+          '</div>';
       }
       s += '</section>';
       html.push(s);
@@ -658,6 +688,7 @@ h1{font-size:17px;font-weight:800;letter-spacing:-.02em;margin:0;white-space:now
 
   function resetFilter() {
     state.brand = '';
+    state.goneOpen = false;
     el.select.value = '';
     render();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -666,6 +697,7 @@ h1{font-size:17px;font-weight:800;letter-spacing:-.02em;margin:0;white-space:now
   function goHome() {
     state.brand = '';
     state.sort = 'high';
+    state.goneOpen = false;
     try {
       sessionStorage.removeItem(BRAND_KEY);
       sessionStorage.setItem(SORT_KEY, state.sort);
@@ -679,6 +711,17 @@ h1{font-size:17px;font-weight:800;letter-spacing:-.02em;margin:0;white-space:now
     state.sort = state.sort === 'high' ? 'low' : 'high';
     saveSort();
     render();
+  }
+
+  function setGoneOpen(open) {
+    state.goneOpen = !!open;
+    var btn = document.getElementById('goneToggle');
+    var panel = document.getElementById('gonePanel');
+    if (!btn || !panel) return;
+    btn.setAttribute('aria-expanded', state.goneOpen ? 'true' : 'false');
+    panel.hidden = !state.goneOpen;
+    var txt = btn.querySelector('.gone-toggle-text');
+    if (txt) txt.textContent = state.goneOpen ? '접기' : '펼쳐 보기';
   }
 
   function updateHdrVar() {
@@ -701,6 +744,11 @@ h1{font-size:17px;font-weight:800;letter-spacing:-.02em;margin:0;white-space:now
       if (t.classList && t.classList.contains('sort-btn')) {
         ev.preventDefault();
         toggleSort();
+        return;
+      }
+      if (t.id === 'goneToggle' || (t.classList && t.classList.contains('gone-toggle'))) {
+        ev.preventDefault();
+        setGoneOpen(!state.goneOpen);
         return;
       }
       t = t.parentNode;
