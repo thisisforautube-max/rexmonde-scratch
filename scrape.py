@@ -805,6 +805,9 @@ def build_payload(
         "prev_captured_at": (prev_snapshot or {}).get("captured_at", ""),
         "prev_label": prev_label_from_snapshot(prev_snapshot),
         "prev_count": len(prev),
+        "specials_updated_at": specials_updated_at_for(
+            {"new": new_items, "drops": drops, "rises": rises, "gone": gone},
+            old_data, prev_label_from_snapshot(prev_snapshot), now),
         "counts": counts,
         "specials": {
             "new": new_items,
@@ -847,6 +850,60 @@ def make_snapshot(payload: Dict[str, Any], now: datetime) -> Dict[str, Any]:
 # ---------------------------------------------------------------------------
 # main
 # ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
+# 특이사항 '추가됨' 시각 (specials_updated_at)
+# ---------------------------------------------------------------------------
+SPECIAL_ADDED_CATS = ("new", "drops", "ups", "rises", "coupons")
+
+
+def specials_added_keys(specials: Optional[Dict[str, Any]]) -> set:
+    """'추가' 성격의 특이사항(신규·인하·인상·쿠폰) 항목 식별 키 집합. 품절(gone)은 제외."""
+    keys = set()
+    if not isinstance(specials, dict):
+        return keys
+    for cat in SPECIAL_ADDED_CATS:
+        items = specials.get(cat)
+        if not isinstance(items, list):
+            continue
+        for it in items:
+            if not isinstance(it, dict):
+                continue
+            ident = None
+            for f in ("code", "id", "asin", "no", "goodsNo", "name"):
+                if it.get(f) not in (None, ""):
+                    ident = str(it.get(f))
+                    break
+            if ident is not None:
+                keys.add(f"{cat}:{ident}")
+    return keys
+
+
+def specials_updated_at_for(
+    specials: Dict[str, Any],
+    old_data: Optional[Dict[str, Any]],
+    prev_label_now: str,
+    now: datetime,
+) -> str:
+    """특이사항 상단 '추가됨' 한 줄에 쓸 시각 (KST 'YYYY-MM-DD HH:MM KST').
+
+    - 직전 data.json과 같은 전일 스냅샷 주기(prev_label 동일)에서 추가 특이사항 키가
+      새로 생기지 않았으면 직전 specials_updated_at을 유지한다.
+    - 새 항목(신규·추가 인하·인상·쿠폰)이 하나라도 새로 생기면 지금 수집 시각으로 갱신한다.
+    - 추가 특이사항이 없으면 빈 문자열(화면에서 줄을 그리지 않음).
+    """
+    cur = specials_added_keys(specials)
+    if not cur:
+        return ""
+    old = old_data if isinstance(old_data, dict) else {}
+    same_cycle = str(old.get("prev_label") or "") == str(prev_label_now or "")
+    old_keys = specials_added_keys(old.get("specials")) if same_cycle else set()
+    prev_stamp = str(old.get("specials_updated_at") or "").strip() if same_cycle else ""
+    stamp = now.astimezone(KST).strftime("%Y-%m-%d %H:%M KST")
+    if cur - old_keys:
+        return stamp
+    return prev_stamp or stamp
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description="렉스몬드 흠집특가 상품 수집 → data.json")
     ap.add_argument(
