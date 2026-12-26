@@ -1,9 +1,9 @@
 {
- "captured_at": "2026-12-25 19:35 (Asia/Seoul)",
- "confirmed_at": "2026-12-25 19:35 실행 시 최종 스냅샷으로 확정",
- "source": "scrape.py 자동 수집 (2026-12-25 19:35, 384개)",
+ "captured_at": "2026-12-26 19:22 (Asia/Seoul)",
+ "confirmed_at": "2026-12-26 19:22 실행 시 최종 스냅샷으로 확정",
+ "source": "scrape.py 자동 수집 (2026-12-26 19:22, 368개)",
  "note": "다음 날 13:00·19:00 실행은 이 스냅샷을 전일 최종 기준으로 사용한다. 19:00 최종 실행(--finalize-day)에서만 갱신된다.",
- "count": 384,
+ "count": 368,
  "order": [
   "857793",
   "855302",
@@ -13,21 +13,17 @@
   "857666",
   "857767",
   "857618",
-  "856007",
   "852493",
   "857755",
   "857653",
   "857073",
-  "856406",
   "857082",
   "857846",
   "856653",
-  "857857",
   "857080",
   "857397",
   "857768",
   "856753",
-  "856437",
   "856779",
   "856739",
   "857622",
@@ -37,8 +33,6 @@
   "855467",
   "857806",
   "857223",
-  "857225",
-  "857852",
   "857853",
   "841363",
   "841364",
@@ -58,7 +52,6 @@
   "857407",
   "856387",
   "856388",
-  "857662",
   "857446",
   "857826",
   "856009",
@@ -67,13 +60,11 @@
   "856784",
   "856081",
   "857850",
-  "857401",
   "857448",
   "855990",
   "857571",
   "857867",
   "857226",
-  "854238",
   "857769",
   "857825",
   "853727",
@@ -88,7 +79,6 @@
   "857795",
   "856381",
   "857845",
-  "856309",
   "857464",
   "856065",
   "856396",
@@ -124,7 +114,6 @@
   "856553",
   "857756",
   "857745",
-  "856843",
   "856280",
   "855912",
   "857460",
@@ -193,7 +182,6 @@
   "857463",
   "857458",
   "856745",
-  "856567",
   "856315",
   "855612",
   "855212",
@@ -211,10 +199,9 @@
   "852500",
   "856076",
   "857734",
-  "856275",
-  "857075",
   "850311",
   "857462",
+  "857075",
   "856780",
   "857760",
   "847412",
@@ -254,7 +241,6 @@
   "857459",
   "854581",
   "857862",
-  "852492",
   "857649",
   "831983",
   "856776",
@@ -386,9 +372,7 @@
   "850898",
   "855681",
   "856460",
-  "854591",
-  "845694",
-  "856695"
+  "854591"
  ],
  "products": {
   "857793": {
@@ -479,17 +463,6 @@
    "image": "https://okimg.okmall.com/857500/img857618_middle6.JPG?t=1797325867",
    "thumb": "thumbs/857618.jpg"
   },
-  "856007": {
-   "brand": "MONCLER",
-   "name": "Verone 리버서블 쇼트 다운 자켓 (1A00211 5985T 735) - B",
-   "price": 1360800,
-   "discount": 64.5,
-   "sizes": [
-    "SIZE 4 (105 전후)"
-   ],
-   "image": "https://okimg.okmall.com/856000/img856007_middle6.JPG?t=1797243642",
-   "thumb": "thumbs/856007.jpg"
-  },
   "852493": {
    "brand": "BALENCIAGA",
    "name": "바디스 트랙수트 자켓 (A001YQ TPQ38 1485) - B",
@@ -498,7 +471,7 @@
    "sizes": [
     "L (100 전후)"
    ],
-   "image": "https://okimg.okmall.com/852000/img852493_middle6.JPG?t=1795414753",
+   "image": "https://okimg.okmall.com/852000/img852493_middle6.JPG?t=1798244706",
    "thumb": "thumbs/852493.jpg"
   },
   "857755": {
@@ -534,17 +507,6 @@
    "image": "https://okimg.okmall.com/857000/img857073_middle6.JPG?t=1796633151",
    "thumb": "thumbs/857073.jpg"
   },
-  "856406": {
-   "brand": "KAPTAIN SUNSHINE",
-   "name": "Wool Serge Hunter Jacket (KS25FJK06-TOP NAVY) - B(울 서지 헌터 자켓)",
-   "price": 952000,
-   "discount": 49.6,
-   "sizes": [
-    "4 (105 전후)"
-   ],
-   "image": "https://okimg.okmall.com/856000/img856406_middle6.JPG?t=1798187426",
-   "thumb": "thumbs/856406.jpg"
-  },
   "857082": {
    "brand": "MONCLER",
    "name": "코튼 캐시미어 집업 가디건 (9B00019 M1611 778) - B",
@@ -577,17 +539,6 @@
    ],
    "image": "https://okimg.okmall.com/856500/img856653_middle6.JPG?t=1796011116",
    "thumb": "thumbs/856653.jpg"
-  },
-  "857857": {
-   "brand": "CP COMPANY",
-   "name": "Nycra-R Lens Hooded Down Jacket (21CMOW257A 005864G 356) - B(나이크라-R 후드 다운 자켓)",
-   "price": 850500,
-   "discount": 55.5,
-   "sizes": [
-    "M (95 전후)"
-   ],
-   "image": "https://okimg.okmall.com/857500/img857857_middle6.JPG?t=1798007942",
-   "thumb": "thumbs/857857.jpg"
   },
   "857080": {
    "brand": "Thom Browne",
@@ -632,17 +583,6 @@
    ],
    "image": "https://okimg.okmall.com/856500/img856753_middle6.JPG?t=1796262858",
    "thumb": "thumbs/856753.jpg"
-  },
-  "856437": {
-   "brand": "STONE ISLAND",
-   "name": "4100109 Crinkle Reps Ny Down Jacket (L2S15 4100109 S0A23 V0060) - B(크링클 랩스 나일론 다운 자켓)",
-   "price": 741600,
-   "discount": 61.8,
-   "sizes": [
-    "M (95 전후)"
-   ],
-   "image": "https://okimg.okmall.com/856000/img856437_middle6.JPG?t=1795648251",
-   "thumb": "thumbs/856437.jpg"
   },
   "856779": {
    "brand": "MONCLER",
@@ -742,28 +682,6 @@
    ],
    "image": "https://okimg.okmall.com/857000/img857223_middle6.JPG?t=1796893904",
    "thumb": "thumbs/857223.jpg"
-  },
-  "857225": {
-   "brand": "CP COMPANY",
-   "name": "Down Shield Lens Hooded Puffer (21CMOW210A 110655G 232) - B(다운 쉴드 렌즈 후드 푸퍼)",
-   "price": 571300,
-   "discount": 61.5,
-   "sizes": [
-    "M (95 전후)"
-   ],
-   "image": "https://okimg.okmall.com/857000/img857225_middle6.JPG?t=1796893901",
-   "thumb": "thumbs/857225.jpg"
-  },
-  "857852": {
-   "brand": "Thom Browne",
-   "name": "도니골 4-바 아란 케이블 풀오버 (MKA591A Y1506 100) - B",
-   "price": 567000,
-   "discount": 60.9,
-   "sizes": [
-    "SIZE 6 (115 전후)"
-   ],
-   "image": "https://okimg.okmall.com/857500/img857852_middle6.JPG?t=1798007871",
-   "thumb": "thumbs/857852.jpg"
   },
   "857853": {
    "brand": "Thom Browne",
@@ -980,17 +898,6 @@
    "image": "https://okimg.okmall.com/856000/img856388_middle6.JPG?t=1795648604",
    "thumb": "thumbs/856388.jpg"
   },
-  "857662": {
-   "brand": "STONE ISLAND",
-   "name": "3100015 Organic Cotton Ripstop Cargo Pants (L2S15 3100015 S0211 V0029) - B(오가닉 코튼 립스탑 카고 팬츠)",
-   "price": 428400,
-   "discount": 55.4,
-   "sizes": [
-    "32인치 (32인치 전후)"
-   ],
-   "image": "https://okimg.okmall.com/857500/img857662_middle6.JPG?t=1797325889",
-   "thumb": "thumbs/857662.jpg"
-  },
   "857446": {
    "brand": "Paraboot",
    "name": "CHAMBORD (2111 12) - B(샴보드)",
@@ -1079,17 +986,6 @@
    "image": "https://okimg.okmall.com/857500/img857850_middle6.JPG?t=1798007879",
    "thumb": "thumbs/857850.jpg"
   },
-  "857401": {
-   "brand": "REDWING",
-   "name": "아이언 레인저 - 카퍼 러프 앤 터프 (8085) - B(Iron Ranger)",
-   "price": 372800,
-   "discount": 37.7,
-   "sizes": [
-    "US 8.5 (265㎜)"
-   ],
-   "image": "https://okimg.okmall.com/857000/img857401_middle6.JPG?t=1796893584",
-   "thumb": "thumbs/857401.jpg"
-  },
   "857448": {
    "brand": "REDWING",
    "name": "아이언 레인저 - 블랙 하니스 (8084) - B(Iron Ranger)",
@@ -1144,17 +1040,6 @@
    ],
    "image": "https://okimg.okmall.com/857000/img857226_middle6.JPG?t=1796893886",
    "thumb": "thumbs/857226.jpg"
-  },
-  "854238": {
-   "brand": "Thom Browne",
-   "name": "파인 키드 스웨이드 테크 러너 그레이 (MFD180A 03050 100) - B",
-   "price": 345600,
-   "discount": 73.6,
-   "sizes": [
-    "SIZE 7 (255㎜)"
-   ],
-   "image": "https://okimg.okmall.com/854000/img854238_middle6.JPG?t=1798021311",
-   "thumb": "thumbs/854238.jpg"
   },
   "857769": {
    "brand": "DANTON",
@@ -1310,17 +1195,6 @@
    ],
    "image": "https://okimg.okmall.com/857500/img857845_middle6.JPG?t=1798007821",
    "thumb": "thumbs/857845.jpg"
-  },
-  "856309": {
-   "brand": "Paraboot",
-   "name": "Montana Marron (2004 48) - B(몬타나 마룬)",
-   "price": 287300,
-   "discount": 55.0,
-   "sizes": [
-    "UK 8 (270㎜)"
-   ],
-   "image": "https://okimg.okmall.com/856000/img856309_middle6.JPG?t=1798187429",
-   "thumb": "thumbs/856309.jpg"
   },
   "857464": {
    "brand": "Barbour",
@@ -1706,17 +1580,6 @@
    ],
    "image": "https://okimg.okmall.com/857500/img857745_middle6.JPG?t=1797495686",
    "thumb": "thumbs/857745.jpg"
-  },
-  "856843": {
-   "brand": "DANTON",
-   "name": "Logo Patch Fleece Jacket (JD8939-000-BLACK) - B(로고 패치 플리스 자켓)",
-   "price": 181800,
-   "discount": 44.1,
-   "sizes": [
-    "SIZE 42 (100 전후)"
-   ],
-   "image": "https://okimg.okmall.com/856500/img856843_middle6.JPG?t=1798021207",
-   "thumb": "thumbs/856843.jpg"
   },
   "856280": {
    "brand": "NEEDLES",
@@ -2479,17 +2342,6 @@
    "image": "https://okimg.okmall.com/856500/img856745_middle6.JPG?t=1796262783",
    "thumb": "thumbs/856745.jpg"
   },
-  "856567": {
-   "brand": "OAKLEY",
-   "name": "O-FLEX WARM SYNC JACKET 1.0 (FOA409374-WHITE) - B(O-플렉스 웜 싱크 자켓 1.0)",
-   "price": 104400,
-   "discount": 42.6,
-   "sizes": [
-    "XL (105 전후)"
-   ],
-   "image": "https://okimg.okmall.com/856500/img856567_middle6.JPG?t=1795757115",
-   "thumb": "thumbs/856567.jpg"
-  },
   "856315": {
    "brand": "HUGO BOSS",
    "name": "Nitan Lowp Sneakers (50568470-101) - B(니탄 로우 스니커즈)",
@@ -2677,28 +2529,6 @@
    "image": "https://okimg.okmall.com/857500/img857734_middle6.JPG?t=1797495634",
    "thumb": "thumbs/857734.jpg"
   },
-  "856275": {
-   "brand": "TOMFORD",
-   "name": "톰포드 남성 복서 브리프 (T4XC3 1040 118) - B",
-   "price": 69300,
-   "discount": 67.0,
-   "sizes": [
-    "XL (34인치 전후)"
-   ],
-   "image": "https://okimg.okmall.com/856000/img856275_middle6.JPG?t=1795155404",
-   "thumb": "thumbs/856275.jpg"
-  },
-  "857075": {
-   "brand": "BRYNJE",
-   "name": "SUPER THERMO T-SHIRT w/inlay (10200205-WH) - B(슈퍼 써모 티셔츠)",
-   "price": 54600,
-   "discount": 47.0,
-   "sizes": [
-    "L (105 전후)"
-   ],
-   "image": "https://okimg.okmall.com/857000/img857075_middle6.JPG?t=1798187432",
-   "thumb": "thumbs/857075.jpg"
-  },
   "850311": {
    "brand": "NIKE",
    "name": "남성 골프 드라이핏 벨로시티 폴로 (IB0273-100) - B(M NK DF VLCTY POLO SS SOLID)",
@@ -2720,6 +2550,17 @@
    ],
    "image": "https://okimg.okmall.com/857000/img857462_middle6.JPG?t=1796893691",
    "thumb": "thumbs/857462.jpg"
+  },
+  "857075": {
+   "brand": "BRYNJE",
+   "name": "SUPER THERMO T-SHIRT w/inlay (10200205-WH) - B(슈퍼 써모 티셔츠)",
+   "price": 50700,
+   "discount": 50.8,
+   "sizes": [
+    "L (105 전후)"
+   ],
+   "image": "https://okimg.okmall.com/857000/img857075_middle6.JPG?t=1798187432",
+   "thumb": "thumbs/857075.jpg"
   },
   "856780": {
    "brand": "DEUS",
@@ -3149,17 +2990,6 @@
    ],
    "image": "https://okimg.okmall.com/857500/img857862_middle6.JPG?t=1798007927",
    "thumb": "thumbs/857862.jpg"
-  },
-  "852492": {
-   "brand": "MONCLER",
-   "name": "BARANTE 후드 쇼트 다운 자켓 (1A00143 597Z8 464) - B",
-   "price": 1290600,
-   "discount": 65.7,
-   "sizes": [
-    "SIZE 0 (85 전후)"
-   ],
-   "image": "https://okimg.okmall.com/852000/img852492_middle6.JPG?t=1798020344",
-   "thumb": "thumbs/852492.jpg"
   },
   "857649": {
    "brand": "PRADA",
@@ -4616,28 +4446,6 @@
    ],
    "image": "https://okimg.okmall.com/854500/img854591_middle6.JPG?t=1795593057",
    "thumb": "thumbs/854591.jpg"
-  },
-  "845694": {
-   "brand": "G/FORE",
-   "name": "BOLD STRIPE SLEEVELESS POLO (G4LS23K501-SKY) - B(여성 볼드 스트라이프 슬리브리스 폴로)",
-   "price": 47880,
-   "discount": 81.1,
-   "sizes": [
-    "S (90 전후)"
-   ],
-   "image": "https://okimg.okmall.com/845500/img845694_middle6.JPG?t=1795429301",
-   "thumb": "thumbs/845694.jpg"
-  },
-  "856695": {
-   "brand": "New Balance",
-   "name": "WL574EVN - B( 574 네이비)",
-   "price": 46800,
-   "discount": 57.1,
-   "sizes": [
-    "US 5.5 (225㎜)"
-   ],
-   "image": "https://okimg.okmall.com/856500/img856695_middle6.JPG?t=1796262990",
-   "thumb": "thumbs/856695.jpg"
   }
  }
 }
