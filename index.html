@@ -341,11 +341,15 @@ h1{font-size:17px;font-weight:800;letter-spacing:-.02em;margin:0;white-space:now
     '여성': { id: 'sec-female', icon: '👩', title: '여성' }
   };
 
-  var SORT_KEY = 'rexmonde_sort';
+  var SORT_KEY = 'rexmonde_sort_v2';
   var BRAND_KEY = 'rexmonde_brand';
+  var SORTS = ['recent', 'high', 'low'];
+  var SORT_LABEL = { recent: '최근 할인순', high: '판매가 높은순', low: '판매가 낮은순' };
   function loadSort() {
-    try { return sessionStorage.getItem(SORT_KEY) === 'low' ? 'low' : 'high'; }
-    catch (e) { return 'high'; }
+    try {
+      var v = sessionStorage.getItem(SORT_KEY);
+      return SORTS.indexOf(v) >= 0 ? v : 'recent';
+    } catch (e) { return 'recent'; }
   }
   function saveSort() {
     try { sessionStorage.setItem(SORT_KEY, state.sort); } catch (e) {}
@@ -567,10 +571,17 @@ h1{font-size:17px;font-weight:800;letter-spacing:-.02em;margin:0;white-space:now
       if (groups[p.group]) groups[p.group].push(p);
       else groups['공용'].push(p);
     });
-    var lowFirst = state.sort === 'low';
     GROUP_ORDER.forEach(function (g) {
       groups[g].sort(function (a, b) {
-        if (b.price !== a.price) return lowFirst ? a.price - b.price : b.price - a.price;
+        if (state.sort === 'recent') {
+          var ca = a.sale_date || '', cb = b.sale_date || '';
+          if (!ca !== !cb) return ca ? -1 : 1;
+          if (ca !== cb) return ca < cb ? 1 : -1;
+          if (b.price !== a.price) return b.price - a.price;
+          if (b.discount !== a.discount) return b.discount - a.discount;
+          return String(a.no).localeCompare(String(b.no));
+        }
+        if (b.price !== a.price) return state.sort === 'low' ? a.price - b.price : b.price - a.price;
         if (b.discount !== a.discount) return b.discount - a.discount;
         return String(a.no).localeCompare(String(b.no));
       });
@@ -630,8 +641,8 @@ h1{font-size:17px;font-weight:800;letter-spacing:-.02em;margin:0;white-space:now
       if (!list.length) return; // 결과 0개 섹션 자동 숨김
       var meta = GROUP_META[g];
       nav.push({ id: meta.id, label: g });
-      var curSortLabel = lowFirst ? '판매가 낮은순' : '판매가 높은순';
-      var nextSortLabel = lowFirst ? '판매가 높은순' : '판매가 낮은순';
+      var curSortLabel = SORT_LABEL[state.sort];
+      var nextSortLabel = SORT_LABEL[SORTS[(SORTS.indexOf(state.sort) + 1) % SORTS.length]];
       html.push('<section class="section group-sec" id="' + meta.id + '">' +
         '<div class="group-head"><h2>' + meta.icon + ' ' + meta.title + '</h2>' +
         '<div class="group-tools"><span class="cnt">' + list.length + '개</span>' +
@@ -697,7 +708,7 @@ h1{font-size:17px;font-weight:800;letter-spacing:-.02em;margin:0;white-space:now
 
   function goHome() {
     state.brand = '';
-    state.sort = 'high';
+    state.sort = 'recent';
     state.goneOpen = false;
     try {
       sessionStorage.removeItem(BRAND_KEY);
@@ -709,7 +720,8 @@ h1{font-size:17px;font-weight:800;letter-spacing:-.02em;margin:0;white-space:now
   }
 
   function toggleSort() {
-    state.sort = state.sort === 'high' ? 'low' : 'high';
+    var i = SORTS.indexOf(state.sort);
+    state.sort = SORTS[(i + 1) % SORTS.length];
     saveSort();
     render();
   }

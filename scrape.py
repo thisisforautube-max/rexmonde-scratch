@@ -669,6 +669,7 @@ def build_payload(
     slot = slot_override or ("13:00" if now.hour < 16 else "19:00")
     generated_at = generated_at_override or f"{now:%Y-%m-%d %H:%M} KST"
     generated_at_iso = now.isoformat(timespec="seconds")
+    stamp = now.strftime("%Y-%m-%d %H:%M")
 
     products: List[Dict[str, Any]] = []
     for it in items:
@@ -694,6 +695,17 @@ def build_payload(
         drop = (old_price - price) if (old_price is not None and price < old_price) else 0
         rise = (price - old_price) if (old_price is not None and price > old_price) else 0
 
+        # 최초 발견(first_seen)·최근 가격 인하(last_drop_at) 시각 — 직전 data.json의 동일 상품 값 유지
+        ot = old_map.get(no) or {}
+        fs = str(ot.get("first_seen") or stamp)
+        ld = str(ot.get("last_drop_at") or "")
+        try:
+            old_seen_price = int(ot.get("price")) if ot.get("price") is not None else None
+        except (TypeError, ValueError):
+            old_seen_price = None
+        if old_seen_price is not None and price < old_seen_price:
+            ld = stamp
+
         p = {
             "no": no,
             "brand": brand,
@@ -714,6 +726,9 @@ def build_payload(
             "old_discount": old_disc,
             "drop": drop,
             "rise": rise,
+            "first_seen": fs,
+            "last_drop_at": ld,
+            "sale_date": ld or fs,
         }
         products.append(p)
 
@@ -776,6 +791,7 @@ def build_payload(
         "disc_only": len(disc_only),
         "gone": len(gone),
         "detail_errors": len(detail_errors or []),
+        "saleDateKnown": sum(1 for p in products if p.get("sale_date")),
     }
 
     payload = {
