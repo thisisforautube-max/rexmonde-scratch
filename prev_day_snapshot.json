@@ -1,9 +1,9 @@
 {
- "captured_at": "2026-12-26 19:22 (Asia/Seoul)",
- "confirmed_at": "2026-12-26 19:22 실행 시 최종 스냅샷으로 확정",
- "source": "scrape.py 자동 수집 (2026-12-26 19:22, 368개)",
+ "captured_at": "2026-12-27 19:24 (Asia/Seoul)",
+ "confirmed_at": "2026-12-27 19:24 실행 시 최종 스냅샷으로 확정",
+ "source": "scrape.py 자동 수집 (2026-12-27 19:24, 355개)",
  "note": "다음 날 13:00·19:00 실행은 이 스냅샷을 전일 최종 기준으로 사용한다. 19:00 최종 실행(--finalize-day)에서만 갱신된다.",
- "count": 368,
+ "count": 355,
  "order": [
   "857793",
   "855302",
@@ -15,7 +15,6 @@
   "857618",
   "852493",
   "857755",
-  "857653",
   "857073",
   "857082",
   "857846",
@@ -23,7 +22,6 @@
   "857080",
   "857397",
   "857768",
-  "856753",
   "856779",
   "856739",
   "857622",
@@ -54,24 +52,22 @@
   "856388",
   "857446",
   "857826",
-  "856009",
   "856696",
   "855646",
-  "856784",
+  "856009",
   "856081",
   "857850",
   "857448",
-  "855990",
   "857571",
   "857867",
   "857226",
   "857769",
   "857825",
   "853727",
+  "855990",
   "856758",
   "852186",
   "856383",
-  "857452",
   "856568",
   "857079",
   "853393",
@@ -147,13 +143,11 @@
   "856693",
   "856852",
   "857449",
-  "857729",
   "855861",
   "856760",
   "855666",
   "857746",
   "857754",
-  "857741",
   "857663",
   "855215",
   "855997",
@@ -179,7 +173,6 @@
   "857219",
   "851168",
   "857234",
-  "857463",
   "857458",
   "856745",
   "856315",
@@ -205,7 +198,6 @@
   "856780",
   "857760",
   "847412",
-  "857657",
   "857227",
   "857574",
   "856427",
@@ -225,7 +217,6 @@
   "856306",
   "856392",
   "857804",
-  "857847",
   "856429",
   "855676",
   "856748",
@@ -277,7 +268,6 @@
   "857836",
   "857813",
   "856762",
-  "856435",
   "856474",
   "856846",
   "857451",
@@ -285,7 +275,6 @@
   "857217",
   "857652",
   "857812",
-  "857404",
   "857823",
   "857811",
   "857084",
@@ -300,7 +289,6 @@
   "855648",
   "855664",
   "855621",
-  "856680",
   "848792",
   "856389",
   "857798",
@@ -328,7 +316,6 @@
   "857730",
   "857074",
   "844505",
-  "857561",
   "857390",
   "857233",
   "857748",
@@ -367,9 +354,9 @@
   "856407",
   "853953",
   "847151",
-  "853944",
   "853822",
   "850898",
+  "853944",
   "855681",
   "856460",
   "854591"
@@ -416,7 +403,7 @@
    "sizes": [
     "SIZE 3 (100 전후)"
    ],
-   "image": "https://okimg.okmall.com/857500/img857665_middle6.JPG?t=1797325907",
+   "image": "https://okimg.okmall.com/857500/img857665_middle6.JPG?t=1798319410",
    "thumb": "thumbs/857665.jpg"
   },
   "856656": {
@@ -484,17 +471,6 @@
    ],
    "image": "https://okimg.okmall.com/857500/img857755_middle6.JPG?t=1798008055",
    "thumb": "thumbs/857755.jpg"
-  },
-  "857653": {
-   "brand": "CANADA GOOSE",
-   "name": "롯지 후디 (5078M 9061) - B(Lodge Hoody)",
-   "price": 1035000,
-   "discount": 30.1,
-   "sizes": [
-    "M (100 전후)"
-   ],
-   "image": "https://okimg.okmall.com/857500/img857653_middle6.JPG?t=1798104016",
-   "thumb": "thumbs/857653.jpg"
   },
   "857073": {
    "brand": "VISVIM",
@@ -572,17 +548,6 @@
    ],
    "image": "https://okimg.okmall.com/857500/img857768_middle6.JPG?t=1798008071",
    "thumb": "thumbs/857768.jpg"
-  },
-  "856753": {
-   "brand": "CP COMPANY",
-   "name": "D.D. Shell Hooded Down Puffer Jacket (RFCMOW702A 110416A 999) - B(D.D. 쉘 후드 다운 푸퍼 자켓)",
-   "price": 781000,
-   "discount": 47.4,
-   "sizes": [
-    "S (90 전후)"
-   ],
-   "image": "https://okimg.okmall.com/856500/img856753_middle6.JPG?t=1796262858",
-   "thumb": "thumbs/856753.jpg"
   },
   "856779": {
    "brand": "MONCLER",
@@ -920,17 +885,6 @@
    "image": "https://okimg.okmall.com/857500/img857826_middle6.JPG?t=1798007785",
    "thumb": "thumbs/857826.jpg"
   },
-  "856009": {
-   "brand": "Paraboot",
-   "name": "Michael Lisse Noir (1749 12) - B(미카엘 리스 블랙)",
-   "price": 414000,
-   "discount": 53.9,
-   "sizes": [
-    "EU 39.5 (245㎜)"
-   ],
-   "image": "https://okimg.okmall.com/856000/img856009_middle6.JPG?t=1796289330",
-   "thumb": "thumbs/856009.jpg"
-  },
   "856696": {
    "brand": "TOD`S",
    "name": "레더 스니커즈 (XXM04L0HZ40NF5 B400) - B",
@@ -953,16 +907,16 @@
    "image": "https://okimg.okmall.com/855500/img855646_middle6.JPG?t=1797580204",
    "thumb": "thumbs/855646.jpg"
   },
-  "856784": {
+  "856009": {
    "brand": "Paraboot",
-   "name": "CHIMEY/JANNU VEL SAND (2151 37) - B(치메이 VEL SAND)",
-   "price": 392850,
-   "discount": 58.2,
+   "name": "Michael Lisse Noir (1749 12) - B(미카엘 리스 블랙)",
+   "price": 379500,
+   "discount": 57.8,
    "sizes": [
-    "UK 10 (295㎜)"
+    "EU 39.5 (245㎜)"
    ],
-   "image": "https://okimg.okmall.com/856500/img856784_middle6.JPG?t=1796363734",
-   "thumb": "thumbs/856784.jpg"
+   "image": "https://okimg.okmall.com/856000/img856009_middle6.JPG?t=1796289330",
+   "thumb": "thumbs/856009.jpg"
   },
   "856081": {
    "brand": "OUR LEGACY",
@@ -996,17 +950,6 @@
    ],
    "image": "https://okimg.okmall.com/857000/img857448_middle6.JPG?t=1796893655",
    "thumb": "thumbs/857448.jpg"
-  },
-  "855990": {
-   "brand": "Acne Studios",
-   "name": "레귤러 핏 진 - 1996M (B00494 863) - B",
-   "price": 360400,
-   "discount": 60.4,
-   "sizes": [
-    "L (32인치 전후)"
-   ],
-   "image": "https://okimg.okmall.com/855500/img855990_middle6.JPG?t=1797331593",
-   "thumb": "thumbs/855990.jpg"
   },
   "857571": {
    "brand": "nanamica",
@@ -1074,6 +1017,17 @@
    "image": "https://okimg.okmall.com/853500/img853727_middle6.JPG?t=1795409921",
    "thumb": "thumbs/853727.jpg"
   },
+  "855990": {
+   "brand": "Acne Studios",
+   "name": "레귤러 핏 진 - 1996M (B00494 863) - B",
+   "price": 327600,
+   "discount": 64.0,
+   "sizes": [
+    "L (32인치 전후)"
+   ],
+   "image": "https://okimg.okmall.com/855500/img855990_middle6.JPG?t=1797331593",
+   "thumb": "thumbs/855990.jpg"
+  },
   "856758": {
    "brand": "CP COMPANY",
    "name": "Jacquard Wool Logo Full Zip Cardigan (19CMKN290A 110507J V01) - B(자카드 울 로고 풀 짚 가디건)",
@@ -1106,17 +1060,6 @@
    ],
    "image": "https://okimg.okmall.com/856000/img856383_middle6.JPG?t=1797930935",
    "thumb": "thumbs/856383.jpg"
-  },
-  "857452": {
-   "brand": "Paraboot",
-   "name": "Thiers Noir (7864 04) - B(티에르 블랙)",
-   "price": 311200,
-   "discount": 51.3,
-   "sizes": [
-    "UK 7.5 (270㎜)"
-   ],
-   "image": "https://okimg.okmall.com/857000/img857452_middle6.JPG?t=1798114205",
-   "thumb": "thumbs/857452.jpg"
   },
   "856568": {
    "brand": "Golden Goose",
@@ -1947,17 +1890,6 @@
    "image": "https://okimg.okmall.com/857000/img857449_middle6.JPG?t=1797930905",
    "thumb": "thumbs/857449.jpg"
   },
-  "857729": {
-   "brand": "Dr.Martens",
-   "name": "3EYE - 1461 MONO BLACK SMOOTH (14345001) - B(1461 모노 3홀 블랙 - 남성 사이즈)",
-   "price": 150400,
-   "discount": 28.4,
-   "sizes": [
-    "EU 41 (255㎜)"
-   ],
-   "image": "https://okimg.okmall.com/857500/img857729_middle6.JPG?t=1797495603",
-   "thumb": "thumbs/857729.jpg"
-  },
   "855861": {
    "brand": "A.P.C",
    "name": "Lawrence Chinos (COHLC H08509 BAA) - B(로렌스 치노 팬츠)",
@@ -2012,17 +1944,6 @@
    ],
    "image": "https://okimg.okmall.com/857500/img857754_middle6.JPG?t=1798008065",
    "thumb": "thumbs/857754.jpg"
-  },
-  "857741": {
-   "brand": "ECCO",
-   "name": "BIOM 2.2 M (830814-61135) - B(남성 바이옴 2.2)",
-   "price": 138600,
-   "discount": 67.6,
-   "sizes": [
-    "EU 42 (270㎜)"
-   ],
-   "image": "https://okimg.okmall.com/857500/img857741_middle6.JPG?t=1797495667",
-   "thumb": "thumbs/857741.jpg"
   },
   "857663": {
    "brand": "MAISON KITSUNE",
@@ -2309,17 +2230,6 @@
    "image": "https://okimg.okmall.com/857000/img857234_middle6.JPG?t=1796802921",
    "thumb": "thumbs/857234.jpg"
   },
-  "857463": {
-   "brand": "FEAR OF GOD ESSENTIALS",
-   "name": "긴팔 티셔츠 (125SP262013F FADED COASTAL) - B",
-   "price": 105300,
-   "discount": 52.1,
-   "sizes": [
-    "M (100 전후)"
-   ],
-   "image": "https://okimg.okmall.com/857000/img857463_middle6.JPG?t=1796977821",
-   "thumb": "thumbs/857463.jpg"
-  },
   "857458": {
    "brand": "MERZ B. SCHWANEN",
    "name": "2M06 미드 센츄리 머신 리파인드 핏 헨리 긴팔 티셔츠 (2M06 98) - B(2M06 Mid-Century Machine Refined Fit Long Sleeve Henley)",
@@ -2595,22 +2505,11 @@
    "image": "https://okimg.okmall.com/847000/img847412_middle6.JPG?t=1795425992",
    "thumb": "thumbs/847412.jpg"
   },
-  "857657": {
-   "brand": "NIKE",
-   "name": "남성 나이키 팀 클럽 풀오버 후디 (CJ1611-060) - B(M NK TM CLUB HOODIE PO)",
-   "price": 32760,
-   "discount": 49.6,
-   "sizes": [
-    "S (90 전후)"
-   ],
-   "image": "https://okimg.okmall.com/857500/img857657_middle6.JPG?t=1797325921",
-   "thumb": "thumbs/857657.jpg"
-  },
   "857227": {
    "brand": "Miu Miu",
    "name": "가죽 보 백 라지 (5BB117 2CRW F0NBL) - B",
-   "price": 3710700,
-   "discount": 27.9,
+   "price": 3471300,
+   "discount": 32.6,
    "sizes": [
     "단일사이즈"
    ],
@@ -2814,17 +2713,6 @@
    ],
    "image": "https://okimg.okmall.com/857500/img857804_middle6.JPG?t=1798008171",
    "thumb": "thumbs/857804.jpg"
-  },
-  "857847": {
-   "brand": "CELINE",
-   "name": "LAVALLIERE IN SILK TWILL (AA0A62W99 GFP9) - B(라발리에르 실크 스카프)",
-   "price": 286200,
-   "discount": 20.5,
-   "sizes": [
-    "단일사이즈"
-   ],
-   "image": "https://okimg.okmall.com/857500/img857847_middle6.JPG?t=1798007893",
-   "thumb": "thumbs/857847.jpg"
   },
   "856429": {
    "brand": "Lemaire",
@@ -3387,17 +3275,6 @@
    "image": "https://okimg.okmall.com/856500/img856762_middle6.JPG?t=1796262788",
    "thumb": "thumbs/856762.jpg"
   },
-  "856435": {
-   "brand": "HERNO",
-   "name": "LAMINAR 나일론 다운 자켓 (PI00396DL 12897 1006) - B",
-   "price": 461300,
-   "discount": 76.7,
-   "sizes": [
-    "M (95 전후)"
-   ],
-   "image": "https://okimg.okmall.com/856000/img856435_middle6.JPG?t=1795648263",
-   "thumb": "thumbs/856435.jpg"
-  },
   "856474": {
    "brand": "TORY BURCH",
    "name": "Turnlock Riding Boot (158799-006) - B(턴락 라이딩 부츠)",
@@ -3474,17 +3351,6 @@
    ],
    "image": "https://okimg.okmall.com/857500/img857812_middle6.JPG?t=1798008144",
    "thumb": "thumbs/857812.jpg"
-  },
-  "857404": {
-   "brand": "Gimaguas",
-   "name": "하이 부츠 (HIGH BOOT BROWN) - B",
-   "price": 368500,
-   "discount": 50.2,
-   "sizes": [
-    "EU 38 (245㎜)"
-   ],
-   "image": "https://okimg.okmall.com/857000/img857404_middle6.JPG?t=1796893555",
-   "thumb": "thumbs/857404.jpg"
   },
   "857823": {
    "brand": "Paraboot",
@@ -3639,17 +3505,6 @@
    ],
    "image": "https://okimg.okmall.com/855500/img855621_middle6.JPG?t=1795649645",
    "thumb": "thumbs/855621.jpg"
-  },
-  "856680": {
-   "brand": "MAX MARA",
-   "name": "SUGHERO 발수 패딩 (25486041 021 / 25486041600 021) - B",
-   "price": 286600,
-   "discount": 80.6,
-   "sizes": [
-    "IT 40 (95 전후)"
-   ],
-   "image": "https://okimg.okmall.com/856500/img856680_middle6.JPG?t=1796262934",
-   "thumb": "thumbs/856680.jpg"
   },
   "848792": {
    "brand": "Salvatore Ferragamo",
@@ -3947,17 +3802,6 @@
    ],
    "image": "https://okimg.okmall.com/844500/img844505_middle6.JPG?t=1795431672",
    "thumb": "thumbs/844505.jpg"
-  },
-  "857561": {
-   "brand": "CAMPER",
-   "name": "Kora (K201798-001) - B(코라 펌프스)",
-   "price": 141500,
-   "discount": 59.3,
-   "sizes": [
-    "EU 37 (235㎜)"
-   ],
-   "image": "https://okimg.okmall.com/857500/img857561_middle6.JPG?t=1797848703",
-   "thumb": "thumbs/857561.jpg"
   },
   "857390": {
    "brand": "MAX MARA",
@@ -4381,17 +4225,6 @@
    "image": "https://okimg.okmall.com/847000/img847151_middle6.JPG?t=1795426427",
    "thumb": "thumbs/847151.jpg"
   },
-  "853944": {
-   "brand": "GANNI",
-   "name": "COTTON POPLIN V-NECK FRILL COLLAR SHIRT (F5778 151) - B(코튼 포플린 브이넥 프릴 칼라 셔츠)",
-   "price": 67500,
-   "discount": 79.2,
-   "sizes": [
-    "EU 40 (100 전후)"
-   ],
-   "image": "https://okimg.okmall.com/853500/img853944_middle6.JPG?t=1797848468",
-   "thumb": "thumbs/853944.jpg"
-  },
   "853822": {
    "brand": "J.LINDEBERG",
    "name": "Lille Polo (GWJT10726-0000) - B(여성 릴리 폴로)",
@@ -4413,6 +4246,17 @@
    ],
    "image": "https://okimg.okmall.com/850500/img850898_middle6.JPG?t=1795418261",
    "thumb": "thumbs/850898.jpg"
+  },
+  "853944": {
+   "brand": "GANNI",
+   "name": "COTTON POPLIN V-NECK FRILL COLLAR SHIRT (F5778 151) - B(코튼 포플린 브이넥 프릴 칼라 셔츠)",
+   "price": 60000,
+   "discount": 81.5,
+   "sizes": [
+    "EU 40 (100 전후)"
+   ],
+   "image": "https://okimg.okmall.com/853500/img853944_middle6.JPG?t=1797848468",
+   "thumb": "thumbs/853944.jpg"
   },
   "855681": {
    "brand": "J.LINDEBERG",
