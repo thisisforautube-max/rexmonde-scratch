@@ -1,14 +1,12 @@
 {
- "captured_at": "2027-01-01 19:38 (Asia/Seoul)",
- "confirmed_at": "2027-01-01 19:38 실행 시 최종 스냅샷으로 확정",
- "source": "scrape.py 자동 수집 (2027-01-01 19:38, 353개)",
+ "captured_at": "2027-01-02 19:23 (Asia/Seoul)",
+ "confirmed_at": "2027-01-02 19:23 실행 시 최종 스냅샷으로 확정",
+ "source": "scrape.py 자동 수집 (2027-01-02 19:23, 333개)",
  "note": "다음 날 13:00·19:00 실행은 이 스냅샷을 전일 최종 기준으로 사용한다. 19:00 최종 실행(--finalize-day)에서만 갱신된다.",
- "count": 353,
+ "count": 333,
  "order": [
   "857793",
-  "856679",
   "855302",
-  "857665",
   "856656",
   "858397",
   "857767",
@@ -28,17 +26,16 @@
   "857622",
   "856739",
   "858406",
-  "856687",
   "858389",
   "855465",
   "855467",
   "857223",
-  "857852",
   "841363",
   "841364",
   "857806",
   "858396",
   "857871",
+  "857852",
   "857853",
   "858265",
   "858085",
@@ -76,7 +73,6 @@
   "857079",
   "853393",
   "853402",
-  "856309",
   "857464",
   "856065",
   "858267",
@@ -95,8 +91,6 @@
   "858253",
   "855045",
   "855474",
-  "857800",
-  "857466",
   "857841",
   "858086",
   "857573",
@@ -109,12 +103,9 @@
   "857860",
   "855643",
   "857863",
-  "857740",
-  "858088",
   "856375",
   "857725",
   "856553",
-  "854264",
   "858252",
   "856377",
   "858426",
@@ -129,7 +120,7 @@
   "857756",
   "858089",
   "857745",
-  "857818",
+  "854264",
   "857872",
   "858079",
   "857570",
@@ -140,7 +131,6 @@
   "858424",
   "857815",
   "855049",
-  "857562",
   "857752",
   "857409",
   "857560",
@@ -149,7 +139,6 @@
   "856760",
   "858410",
   "857658",
-  "856853",
   "857809",
   "855461",
   "857152",
@@ -176,7 +165,6 @@
   "848695",
   "858262",
   "853959",
-  "856263",
   "849106",
   "857739",
   "857753",
@@ -203,7 +191,6 @@
   "852500",
   "857838",
   "857734",
-  "856076",
   "850311",
   "857462",
   "857760",
@@ -213,7 +200,6 @@
   "857566",
   "857041",
   "856411",
-  "857569",
   "857849",
   "855340",
   "857461",
@@ -231,7 +217,6 @@
   "857848",
   "858386",
   "858269",
-  "858268",
   "856684",
   "856746",
   "857393",
@@ -254,8 +239,6 @@
   "856409",
   "852019",
   "857873",
-  "857737",
-  "854249",
   "857822",
   "858251",
   "856382",
@@ -276,7 +259,6 @@
   "857813",
   "856762",
   "856474",
-  "857451",
   "857652",
   "857812",
   "855906",
@@ -321,7 +303,6 @@
   "857748",
   "858077",
   "855464",
-  "857730",
   "857074",
   "858078",
   "857390",
@@ -354,7 +335,6 @@
   "856566",
   "850898",
   "853944",
-  "853953",
   "855681",
   "856460",
   "854591"
@@ -371,17 +351,6 @@
    "image": "https://okimg.okmall.com/857500/img857793_middle6.JPG?t=1798007758",
    "thumb": "thumbs/857793.jpg"
   },
-  "856679": {
-   "brand": "Dior",
-   "name": "디올 로고 자카드 밴드 다운 자켓 (713C414A2398 900) - B",
-   "price": 2704750,
-   "discount": 50.8,
-   "sizes": [
-    "50 (100 전후)"
-   ],
-   "image": "https://okimg.okmall.com/856500/img856679_middle6.JPG?t=1798707048",
-   "thumb": "thumbs/856679.jpg"
-  },
   "855302": {
    "brand": "CELINE",
    "name": "AVIATOR BLOUSON JACKET IN EMBOSSED LAMBSKIN (2EG34599P 19BS) - B(에비에이터 블루종 자켓)",
@@ -392,17 +361,6 @@
    ],
    "image": "https://okimg.okmall.com/855000/img855302_middle6.JPG?t=1795404772",
    "thumb": "thumbs/855302.jpg"
-  },
-  "857665": {
-   "brand": "Thom Browne",
-   "name": "폴리 테크 다운 필 암밴드 코트 (MOD094Y F1090 415) - B",
-   "price": 2565000,
-   "discount": 62.6,
-   "sizes": [
-    "SIZE 3 (100 전후)"
-   ],
-   "image": "https://okimg.okmall.com/857500/img857665_middle6.JPG?t=1798319410",
-   "thumb": "thumbs/857665.jpg"
   },
   "856656": {
    "brand": "BURBERRY",
@@ -614,17 +572,6 @@
    "image": "https://okimg.okmall.com/858000/img858406_middle6.JPG?t=1798594589",
    "thumb": "thumbs/858406.jpg"
   },
-  "856687": {
-   "brand": "Thom Browne",
-   "name": "코튼 밀라노 스티치 RWB 스트라이프 풀오버 니트 (MKA326A Y3001 100) - B",
-   "price": 627000,
-   "discount": 72.5,
-   "sizes": [
-    "SIZE 3 (100 전후)"
-   ],
-   "image": "https://okimg.okmall.com/856500/img856687_middle6.JPG?t=1796262951",
-   "thumb": "thumbs/856687.jpg"
-  },
   "858389": {
    "brand": "Thom Browne",
    "name": "클래식 루프백 4-바 스웨트셔츠 (MJT021H 00535 461) - B",
@@ -668,17 +615,6 @@
    ],
    "image": "https://okimg.okmall.com/857000/img857223_middle6.JPG?t=1796893904",
    "thumb": "thumbs/857223.jpg"
-  },
-  "857852": {
-   "brand": "Thom Browne",
-   "name": "도니골 4-바 아란 케이블 풀오버 (MKA591A Y1506 100) - B",
-   "price": 567000,
-   "discount": 60.9,
-   "sizes": [
-    "SIZE 6 (115 전후)"
-   ],
-   "image": "https://okimg.okmall.com/857500/img857852_middle6.JPG?t=1798539035",
-   "thumb": "thumbs/857852.jpg"
   },
   "841363": {
    "brand": "Thom Browne",
@@ -740,6 +676,17 @@
    ],
    "image": "https://okimg.okmall.com/857500/img857871_middle6.JPG?t=1798621505",
    "thumb": "thumbs/857871.jpg"
+  },
+  "857852": {
+   "brand": "Thom Browne",
+   "name": "도니골 4-바 아란 케이블 풀오버 (MKA591A Y1506 100) - B",
+   "price": 529200,
+   "discount": 63.5,
+   "sizes": [
+    "SIZE 6 (115 전후)"
+   ],
+   "image": "https://okimg.okmall.com/857500/img857852_middle6.JPG?t=1798539035",
+   "thumb": "thumbs/857852.jpg"
   },
   "857853": {
    "brand": "Thom Browne",
@@ -1148,17 +1095,6 @@
    "image": "https://okimg.okmall.com/853000/img853402_middle6.JPG?t=1795411119",
    "thumb": "thumbs/853402.jpg"
   },
-  "856309": {
-   "brand": "Paraboot",
-   "name": "Montana Marron (2004 48) - B(몬타나 마룬)",
-   "price": 287300,
-   "discount": 55.0,
-   "sizes": [
-    "UK 8 (270㎜)"
-   ],
-   "image": "https://okimg.okmall.com/856000/img856309_middle6.JPG?t=1798621554",
-   "thumb": "thumbs/856309.jpg"
-  },
   "857464": {
    "brand": "Barbour",
    "name": "Transport Cotton Casual Jacket - Dusky Green (MCA1019 GN31) - B(트랜스포트 코튼 캐주얼 자켓)",
@@ -1358,28 +1294,6 @@
    "image": "https://okimg.okmall.com/855000/img855474_middle6.JPG?t=1795404172",
    "thumb": "thumbs/855474.jpg"
   },
-  "857800": {
-   "brand": "HUMAN MADE",
-   "name": "RAGLAN TSURIAMI SWEATSHIRT (HM32CS011 CHARCOAL) - B(츠리아미 래글런 스웨트셔츠)",
-   "price": 233500,
-   "discount": 41.3,
-   "sizes": [
-    "L (100 전후)"
-   ],
-   "image": "https://okimg.okmall.com/857500/img857800_middle6.JPG?t=1798007720",
-   "thumb": "thumbs/857800.jpg"
-  },
-  "857466": {
-   "brand": "AXEL ARIGATO",
-   "name": "Area Lo Fluffy Sneaker (F3678001 WHITE/OFFWHITE) - B(에어리어 로 플러피 스니커즈)",
-   "price": 233200,
-   "discount": 68.9,
-   "sizes": [
-    "EU 42 (265~270㎜)"
-   ],
-   "image": "https://okimg.okmall.com/857000/img857466_middle6.JPG?t=1797848707",
-   "thumb": "thumbs/857466.jpg"
-  },
   "857841": {
    "brand": "PALOMA WOOL",
    "name": "GALES (XV1606-207) - B(게일스 슬랙스)",
@@ -1512,28 +1426,6 @@
    "image": "https://okimg.okmall.com/857500/img857863_middle6.JPG?t=1798594833",
    "thumb": "thumbs/857863.jpg"
   },
-  "857740": {
-   "brand": "SALOMON",
-   "name": "XT-6 (Castlerock/Ftw Silver/Vanilla Ice)(L49212100) - B(XT-6)",
-   "price": 196600,
-   "discount": 29.8,
-   "sizes": [
-    "UK 7.5 (260㎜)"
-   ],
-   "image": "https://okimg.okmall.com/857500/img857740_middle6.JPG?t=1797495675",
-   "thumb": "thumbs/857740.jpg"
-  },
-  "858088": {
-   "brand": "ECCO",
-   "name": "M Golf Biom C4 (130524-61585) - B(남성 골프 바이옴 C4)",
-   "price": 194900,
-   "discount": 56.7,
-   "sizes": [
-    "EU 40 (255~260㎜)"
-   ],
-   "image": "https://okimg.okmall.com/858000/img858088_middle6.JPG?t=1798594875",
-   "thumb": "thumbs/858088.jpg"
-  },
   "856375": {
    "brand": "Paraboot",
    "name": "Coraux America (0936 03) - B(코룩스 아메리카)",
@@ -1566,17 +1458,6 @@
    ],
    "image": "https://okimg.okmall.com/856500/img856553_middle6.JPG?t=1795751309",
    "thumb": "thumbs/856553.jpg"
-  },
-  "854264": {
-   "brand": "OUR LEGACY",
-   "name": "TRUE ROUNDNECK Charcoal Snug Alpaca Wool (M4263TC) - B(트루 라운드넥 니트)",
-   "price": 189600,
-   "discount": 78.7,
-   "sizes": [
-    "48 (95 전후)"
-   ],
-   "image": "https://okimg.okmall.com/854000/img854264_middle6.JPG?t=1798621618",
-   "thumb": "thumbs/854264.jpg"
   },
   "858252": {
    "brand": "J.LINDEBERG",
@@ -1732,16 +1613,16 @@
    "image": "https://okimg.okmall.com/857500/img857745_middle6.JPG?t=1797495686",
    "thumb": "thumbs/857745.jpg"
   },
-  "857818": {
-   "brand": "AUTRY",
-   "name": "메달리스트 고트스킨 로우 스니커즈 (AULM GG04) - B",
-   "price": 161300,
-   "discount": 61.1,
+  "854264": {
+   "brand": "OUR LEGACY",
+   "name": "TRUE ROUNDNECK Charcoal Snug Alpaca Wool (M4263TC) - B(트루 라운드넥 니트)",
+   "price": 165900,
+   "discount": 81.4,
    "sizes": [
-    "42 (272㎜)"
+    "48 (95 전후)"
    ],
-   "image": "https://okimg.okmall.com/857500/img857818_middle6.JPG?t=1798008124",
-   "thumb": "thumbs/857818.jpg"
+   "image": "https://okimg.okmall.com/854000/img854264_middle6.JPG?t=1798878005",
+   "thumb": "thumbs/854264.jpg"
   },
   "857872": {
    "brand": "ECCO",
@@ -1853,17 +1734,6 @@
    "image": "https://okimg.okmall.com/855000/img855049_middle6.JPG?t=1795405589",
    "thumb": "thumbs/855049.jpg"
   },
-  "857562": {
-   "brand": "ECCO",
-   "name": "M GOLF STREET 720 (111704-61584) - B(남성 골프 스트리트 720)",
-   "price": 152100,
-   "discount": 62.0,
-   "sizes": [
-    "EU 43 (275~280㎜)"
-   ],
-   "image": "https://okimg.okmall.com/857500/img857562_middle6.JPG?t=1796977508",
-   "thumb": "thumbs/857562.jpg"
-  },
   "857752": {
    "brand": "CAMPER",
    "name": "Norman (K100998-001) - B(노만 더비 슈즈)",
@@ -1951,17 +1821,6 @@
    ],
    "image": "https://okimg.okmall.com/857500/img857658_middle6.JPG?t=1797325926",
    "thumb": "thumbs/857658.jpg"
-  },
-  "856853": {
-   "brand": "ECCO",
-   "name": "METROPOLE LONDON M (525654-01001) - B(남성 메트로폴 런던)",
-   "price": 147600,
-   "discount": 57.6,
-   "sizes": [
-    "EU 43 (275~280㎜)"
-   ],
-   "image": "https://okimg.okmall.com/856500/img856853_middle6.JPG?t=1798538427",
-   "thumb": "thumbs/856853.jpg"
   },
   "857809": {
    "brand": "ECCO",
@@ -2254,17 +2113,6 @@
    ],
    "image": "https://okimg.okmall.com/853500/img853959_middle6.JPG?t=1795594585",
    "thumb": "thumbs/853959.jpg"
-  },
-  "856263": {
-   "brand": "J.LINDEBERG",
-   "name": "Art Signature Suede Sneaker (BMSW16334-U029) - B(남성 아트 시그니처 스웨이드 스니커즈)",
-   "price": 111000,
-   "discount": 80.5,
-   "sizes": [
-    "42 (270㎜)"
-   ],
-   "image": "https://okimg.okmall.com/856000/img856263_middle6.JPG?t=1795153824",
-   "thumb": "thumbs/856263.jpg"
   },
   "849106": {
    "brand": "MALBON",
@@ -2559,17 +2407,6 @@
    "image": "https://okimg.okmall.com/857500/img857734_middle6.JPG?t=1797495634",
    "thumb": "thumbs/857734.jpg"
   },
-  "856076": {
-   "brand": "OAKLEY",
-   "name": "H/Z PULLOVER WAFFLE (FOA409534-WHITE) - B(풀오버 와플 하프 집업)",
-   "price": 67500,
-   "discount": 55.0,
-   "sizes": [
-    "L (100 전후)"
-   ],
-   "image": "https://okimg.okmall.com/856000/img856076_middle6.JPG?t=1795402861",
-   "thumb": "thumbs/856076.jpg"
-  },
   "850311": {
    "brand": "NIKE",
    "name": "남성 골프 드라이핏 벨로시티 폴로 (IB0273-100) - B(M NK DF VLCTY POLO SS SOLID)",
@@ -2668,17 +2505,6 @@
    ],
    "image": "https://okimg.okmall.com/856000/img856411_middle6.JPG?t=1795648505",
    "thumb": "thumbs/856411.jpg"
-  },
-  "857569": {
-   "brand": "BOTTEGA VENETA",
-   "name": "인트레치아토 벨트 (475599 V47W0 1275) - B",
-   "price": 612400,
-   "discount": 34.2,
-   "sizes": [
-    "100 (35~37 인치 전후)"
-   ],
-   "image": "https://okimg.okmall.com/857500/img857569_middle6.JPG?t=1797325831",
-   "thumb": "thumbs/857569.jpg"
   },
   "857849": {
    "brand": "CELINE",
@@ -2867,17 +2693,6 @@
    "image": "https://okimg.okmall.com/858000/img858269_middle6.JPG?t=1798594562",
    "thumb": "thumbs/858269.jpg"
   },
-  "858268": {
-   "brand": "Engineered Garments",
-   "name": "Wool Watch Cap E - Navy (23F1H037-NQ395-R06) - B(울 워치 캡)",
-   "price": 54600,
-   "discount": 29.1,
-   "sizes": [
-    "단일사이즈"
-   ],
-   "image": "https://okimg.okmall.com/858000/img858268_middle6.JPG?t=1798686619",
-   "thumb": "thumbs/858268.jpg"
-  },
   "856684": {
    "brand": "BRYNJE",
    "name": "Classic Wool Gloves, liners (10303600-BL) - B(클래식 울 글러브)",
@@ -2925,8 +2740,8 @@
   "854581": {
    "brand": "Thom Browne",
    "name": "다이드 시어링 4-바 슈퍼사이즈 셔츠 자켓 (FLL122C 02821 035) - B",
-   "price": 2886000,
-   "discount": 61.5,
+   "price": 2664000,
+   "discount": 64.5,
    "sizes": [
     "38 (90 전후)"
    ],
@@ -3119,28 +2934,6 @@
    ],
    "image": "https://okimg.okmall.com/857500/img857873_middle6.JPG?t=1798594815",
    "thumb": "thumbs/857873.jpg"
-  },
-  "857737": {
-   "brand": "MAX MARA",
-   "name": "GHIERA 자켓 (25446071 001 / 25446071600 001) - B",
-   "price": 637200,
-   "discount": 67.8,
-   "sizes": [
-    "IT 40 (95 전후)"
-   ],
-   "image": "https://okimg.okmall.com/857500/img857737_middle6.JPG?t=1797495628",
-   "thumb": "thumbs/857737.jpg"
-  },
-  "854249": {
-   "brand": "MOORER",
-   "name": "GADIA-STP(MODPI200001-U0111) - B(가디아-STP)",
-   "price": 635000,
-   "discount": 81.9,
-   "sizes": [
-    "40 (90 전후)"
-   ],
-   "image": "https://okimg.okmall.com/854000/img854249_middle6.JPG?t=1795593891",
-   "thumb": "thumbs/854249.jpg"
   },
   "857822": {
    "brand": "Thom Browne",
@@ -3362,17 +3155,6 @@
    ],
    "image": "https://okimg.okmall.com/856000/img856474_middle6.JPG?t=1795670934",
    "thumb": "thumbs/856474.jpg"
-  },
-  "857451": {
-   "brand": "Golden Goose",
-   "name": "마라톤 나일론 어퍼 블랙 스타 (GWF00684 F005667 60246) - B",
-   "price": 409700,
-   "discount": 55.4,
-   "sizes": [
-    "EU 36 (235㎜)"
-   ],
-   "image": "https://okimg.okmall.com/857000/img857451_middle6.JPG?t=1796893651",
-   "thumb": "thumbs/857451.jpg"
   },
   "857652": {
    "brand": "BURBERRY",
@@ -3862,17 +3644,6 @@
    "image": "https://okimg.okmall.com/855000/img855464_middle6.JPG?t=1795404203",
    "thumb": "thumbs/855464.jpg"
   },
-  "857730": {
-   "brand": "ECCO",
-   "name": "W GOLF BIOM H4 GTX (108623-01007) - B(여성 바이옴 H4 GTX 골프화)",
-   "price": 136500,
-   "discount": 67.5,
-   "sizes": [
-    "EU 36 (230㎜)"
-   ],
-   "image": "https://okimg.okmall.com/857500/img857730_middle6.JPG?t=1797495975",
-   "thumb": "thumbs/857730.jpg"
-  },
   "857074": {
    "brand": "CAMPER",
    "name": "Dean (K201790-001) - B(딘 로퍼)",
@@ -4224,17 +3995,6 @@
    ],
    "image": "https://okimg.okmall.com/853500/img853944_middle6.JPG?t=1797848468",
    "thumb": "thumbs/853944.jpg"
-  },
-  "853953": {
-   "brand": "Gimaguas",
-   "name": "델야 테일러 트라우저 (DELYA TAILORED TROUSERS BLACK) - B(DELYA TAILORED TROUSERS)",
-   "price": 58590,
-   "discount": 81.6,
-   "sizes": [
-    "XS (25인치 전후)"
-   ],
-   "image": "https://okimg.okmall.com/853500/img853953_middle6.JPG?t=1797246314",
-   "thumb": "thumbs/853953.jpg"
   },
   "855681": {
    "brand": "J.LINDEBERG",
